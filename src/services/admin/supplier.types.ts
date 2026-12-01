@@ -39,6 +39,7 @@ export interface SupplierListItem {
   quickServicesOffered?: { category: string; services: string[] }[] | null;
   rating?: number | null;
   ratingCount?: number;
+  registeredService?: string | null;
 }
 
 // --- Supplier detail (from GET /admin/suppliers/:id) ---

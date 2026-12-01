@@ -15,6 +15,11 @@ import {
   AIRPORT_TRANSFER_SIDEBAR_ITEMS,
   QUICK_SERVICES_SIDEBAR_ITEMS,
   FOOD_GROCERY_SIDEBAR_ITEMS,
+  RESTAURANT_SIDEBAR_ITEMS,
+  GROCERY_STORE_SIDEBAR_ITEMS,
+  CAB_DRIVERS_SIDEBAR_ITEMS,
+  DRIVER_VERIFICATION_SIDEBAR_ITEMS,
+  FOOD_GROCERY_DRIVERS_SIDEBAR_ITEMS,
 } from '@/lib/constants';
 
 import { SidebarItem } from './sidebar-item';
@@ -47,7 +52,17 @@ export function Sidebar() {
       expectedModule = 'BIKE_RENTAL';
     } else if (pathname.startsWith('/car-rentals')) {
       expectedModule = 'RENTAL';
-    } else if (pathname.startsWith('/food-grocery')) {
+    } else if (pathname.startsWith('/restaurants')) {
+      expectedModule = 'RESTAURANTS';
+    } else if (pathname.startsWith('/cab-drivers')) {
+      expectedModule = 'CAB_DRIVERS';
+    } else if (pathname.startsWith('/driver-verification')) {
+      expectedModule = 'DRIVER_VERIFICATION';
+    } else if (pathname.startsWith('/food-grocery-drivers')) {
+      expectedModule = 'FOOD_GROCERY_DRIVERS';
+    } else if (pathname.startsWith('/grocery-stores')) {
+      expectedModule = 'GROCERY_STORES';
+    } else if (pathname.startsWith('/food-grocery') || pathname.startsWith('/food-groceries')) {
       expectedModule = 'FOOD_GROCERY';
     } else if (pathname === '/module-selection') {
       expectedModule = null;
@@ -71,6 +86,21 @@ export function Sidebar() {
 
     case 'QUICK_SERVICES':
       return QUICK_SERVICES_SIDEBAR_ITEMS;
+
+    case 'RESTAURANTS':
+      return RESTAURANT_SIDEBAR_ITEMS;
+
+    case 'CAB_DRIVERS':
+      return CAB_DRIVERS_SIDEBAR_ITEMS;
+
+    case 'DRIVER_VERIFICATION':
+      return DRIVER_VERIFICATION_SIDEBAR_ITEMS;
+
+    case 'FOOD_GROCERY_DRIVERS':
+      return FOOD_GROCERY_DRIVERS_SIDEBAR_ITEMS;
+
+    case 'GROCERY_STORES':
+      return GROCERY_STORE_SIDEBAR_ITEMS;
 
     case 'FOOD_GROCERY':
       return FOOD_GROCERY_SIDEBAR_ITEMS;

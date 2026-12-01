@@ -28,6 +28,10 @@ export function SidebarItem({ label, href, icon: Icon, isCollapsed }: SidebarIte
     }
   }
 
+  if (href === '/driver-verification' && pathname.startsWith('/driver-verification/food-grocery')) {
+    isActive = false;
+  }
+
   return (
     <Link
       href={href}

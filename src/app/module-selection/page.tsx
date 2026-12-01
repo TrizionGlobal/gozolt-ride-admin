@@ -23,6 +23,30 @@ const MODULES: ModuleCard[] = [
     route: '/',
   },
   {
+    module: 'CAB_DRIVERS',
+    title: 'Individual Cab Drivers',
+    description:
+      'Review, verify and manage independent individual cab drivers, their own vehicles, photos and documents.',
+    image: '/individual-cab-drivers-icon.png',
+    route: '/cab-drivers/dashboard',
+  },
+  {
+    module: 'DRIVER_VERIFICATION',
+    title: "Driver's Verification",
+    description:
+      'Compare registration profile photos with live online selfies for Individual and Fleet cab drivers before putting them online.',
+    image: '/driver-verification-icon.png',
+    route: '/driver-verification',
+  },
+  {
+    module: 'FOOD_GROCERY_DRIVERS',
+    title: 'Food & Grocery Drivers',
+    description:
+      'Review, verify and manage Food & Grocery delivery partner applications, delivery vehicles, photos and credentials.',
+    image: '/food-grocery-drivers-icon.png',
+    route: '/food-grocery-drivers',
+  },
+  {
     module: 'RENTAL',
     title: 'Car Rentals',
     description:
@@ -39,14 +63,6 @@ const MODULES: ModuleCard[] = [
     route: '/bike-rentals/dashboard',
   },
   {
-    module: 'AIRPORT_TRANSFER',
-    title: 'Airport Transfers',
-    description:
-      'Manage transfer bookings, passengers, flights, vehicles, suppliers, and scheduled journeys.',
-    image: '/airport-transfers-icon.png',
-    route: '/airport-transfers/dashboard',
-  },
-  {
     module: 'QUICK_SERVICES',
     title: 'Quick Services',
     description:
@@ -55,12 +71,28 @@ const MODULES: ModuleCard[] = [
     route: '/quick-services/dashboard',
   },
   {
-    module: 'FOOD_GROCERY',
-    title: 'Food & Groceries',
+    module: 'AIRPORT_TRANSFER',
+    title: 'Airport Transfers',
     description:
-      'Manage restaurants, grocery partners, menus, products, orders, and delivery operations.',
-    image: '/food-groceries-icon.png',
-    route: '/food-groceries/dashboard',
+      'Manage transfer bookings, passengers, flights, vehicles, suppliers, and scheduled journeys.',
+    image: '/airport-transfers-icon.png',
+    route: '/airport-transfers/dashboard',
+  },
+  {
+    module: 'RESTAURANTS',
+    title: 'Restaurants',
+    description:
+      'Centrally manage restaurant registrations, menus, dishes, variants and incoming food orders.',
+    image: '/restaurants-service-icon.png',
+    route: '/restaurants/dashboard',
+  },
+  {
+    module: 'GROCERY_STORES',
+    title: 'Grocery Stores',
+    description:
+      'Centrally manage grocery store registrations, catalogues, item substitutions and customer orders.',
+    image: '/grocery-stores-service-icon.png',
+    route: '/grocery-stores/dashboard',
   },
 ];
 
@@ -83,7 +115,7 @@ export default function ModuleSelectionPage() {
       <Topbar />
 
       <div className="flex flex-1 items-center justify-center p-6">
-        <div className="w-full max-w-6xl space-y-12 text-center">
+        <div className="w-full max-w-7xl space-y-12 text-center">
           <div className="space-y-4">
             <h1 className="text-4xl font-black tracking-tight text-white md:text-5xl">
               Welcome to the{' '}
@@ -99,7 +131,7 @@ export default function ModuleSelectionPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {MODULES.map((item) => (
               <button
                 key={item.module}

@@ -28,7 +28,11 @@ export default function SupplierManagementPage() {
       ? 'BIKE_RENTAL' 
       : pathname.includes('/airport-transfers')
         ? 'AIRPORT_TRANSFER'
-        : 'CAB';
+        : pathname.includes('/restaurants')
+          ? 'RESTAURANT'
+          : pathname.includes('/grocery-stores')
+            ? 'GROCERY_STORE'
+            : 'CAB';
 
   // Tab state — managed locally, no URL changes (avoids Next.js RSC refetch on tab switch)
   const [activeTab, setActiveTab] = useState<SupplierTab>('all');
@@ -120,9 +124,19 @@ export default function SupplierManagementPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">Supplier Management</h1>
+          <h1 className="text-2xl font-bold text-white">
+            {serviceType === 'RESTAURANT'
+              ? 'Restaurant Management'
+              : serviceType === 'GROCERY_STORE'
+                ? 'Grocery Store Management'
+                : 'Supplier Management'}
+          </h1>
           <p className="text-sm text-[#6B7280] mt-0.5">
-            Approval workflow &amp; supplier oversight
+            {serviceType === 'RESTAURANT'
+              ? 'Review restaurant partner registrations, verify documents, and approve or reject accounts'
+              : serviceType === 'GROCERY_STORE'
+                ? 'Review grocery store partner registrations, verify documents, and approve or reject accounts'
+                : 'Approval workflow & supplier oversight'}
           </p>
         </div>
         <div className="flex items-center gap-2 rounded-full bg-[#22C55E]/10 px-3 py-1.5">

@@ -4,10 +4,15 @@ import { create } from 'zustand';
 
 export type AdminModule =
   | 'CAB'
+  | 'CAB_DRIVERS'
+  | 'DRIVER_VERIFICATION'
+  | 'FOOD_GROCERY_DRIVERS'
   | 'RENTAL'
   | 'BIKE_RENTAL'
   | 'AIRPORT_TRANSFER'
   | 'QUICK_SERVICES'
+  | 'RESTAURANTS'
+  | 'GROCERY_STORES'
   | 'FOOD_GROCERY';
 
 interface SidebarState {
@@ -19,10 +24,15 @@ interface SidebarState {
 
 }const VALID_MODULES: AdminModule[] = [
   'CAB',
+  'CAB_DRIVERS',
+  'DRIVER_VERIFICATION',
+  'FOOD_GROCERY_DRIVERS',
   'RENTAL',
   'BIKE_RENTAL',
   'AIRPORT_TRANSFER',
   'QUICK_SERVICES',
+  'RESTAURANTS',
+  'GROCERY_STORES',
   'FOOD_GROCERY',
 ];
 export const useSidebarStore = create<SidebarState>((set) => {

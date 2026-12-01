@@ -21,6 +21,9 @@ import {
   Lock,
   Camera,
   Key,
+  UtensilsCrossed,
+  ShoppingBasket,
+  ClipboardList,
 } from 'lucide-react';
 
 export const ROUTES = {
@@ -32,6 +35,9 @@ export const ROUTES = {
   VEHICLE_MANAGEMENT: '/vehicle-management',
   USER_MANAGEMENT: '/user-management',
   DOCUMENT_REVIEW: '/document-review',
+  DRIVER_VERIFICATION: '/driver-verification',
+  DRIVER_VERIFICATION_FOOD_GROCERY: '/driver-verification/food-grocery',
+  FOOD_GROCERY_DRIVERS: '/food-grocery-drivers',
   // SELFIE_REVIEW: '/selfie-review',
   RIDE_MANAGEMENT: '/ride-management',
   PAYMENTS: '/payments',
@@ -75,8 +81,27 @@ export const ROUTES = {
   QUICK_SERVICES_ANALYTICS:
     '/quick-services/analytics',
 
-  FOOD_GROCERIES_DASHBOARD:
-    '/food-groceries/dashboard',
+  FOOD_GROCERIES_DASHBOARD: '/food-groceries/dashboard',
+  FOOD_GROCERIES_RESTAURANTS: '/food-groceries/restaurants',
+  FOOD_GROCERIES_STORES: '/food-groceries/grocery-stores',
+  FOOD_GROCERIES_ORDERS: '/food-groceries/orders',
+  FOOD_GROCERIES_PAYOUTS: '/food-groceries/payouts',
+
+  RESTAURANTS_DASHBOARD: '/restaurants/dashboard',
+  RESTAURANTS_REGISTRATIONS: '/restaurants/registrations',
+  RESTAURANTS_MENUS: '/restaurants/menus',
+  RESTAURANTS_ORDERS: '/restaurants/orders',
+  RESTAURANTS_PAYOUTS: '/restaurants/payouts',
+
+  GROCERY_STORES_DASHBOARD: '/grocery-stores/dashboard',
+  GROCERY_STORES_REGISTRATIONS: '/grocery-stores/registrations',
+  GROCERY_STORES_CATALOGUE: '/grocery-stores/catalogue',
+  GROCERY_STORES_ORDERS: '/grocery-stores/orders',
+  GROCERY_STORES_PAYOUTS: '/grocery-stores/payouts',
+  CAB_DRIVERS_DASHBOARD: '/cab-drivers/dashboard',
+  CAB_DRIVERS_DRIVERS: '/cab-drivers/drivers',
+  CAB_DRIVERS_BOOKINGS: '/cab-drivers/bookings',
+  CAB_DRIVERS_SETTLEMENTS: '/cab-drivers/settlements',
 } as const;
 
 export const CAB_SIDEBAR_ITEMS = [
@@ -178,6 +203,126 @@ export const FOOD_GROCERY_SIDEBAR_ITEMS = [
     label: 'Dashboard',
     href: ROUTES.FOOD_GROCERIES_DASHBOARD,
     icon: LayoutDashboard,
+  },
+  {
+    label: 'Restaurants',
+    href: ROUTES.FOOD_GROCERIES_RESTAURANTS,
+    icon: Building2,
+  },
+  {
+    label: 'Grocery Stores',
+    href: ROUTES.FOOD_GROCERIES_STORES,
+    icon: Building2,
+  },
+  {
+    label: 'Order Management',
+    href: ROUTES.FOOD_GROCERIES_ORDERS,
+    icon: FileText,
+  },
+  {
+    label: 'Payouts',
+    href: ROUTES.FOOD_GROCERIES_PAYOUTS,
+    icon: CreditCard,
+  },
+] as const;
+
+export const RESTAURANT_SIDEBAR_ITEMS = [
+  {
+    label: 'Dashboard',
+    href: ROUTES.RESTAURANTS_DASHBOARD,
+    icon: LayoutDashboard,
+  },
+  {
+    label: 'Restaurant Management',
+    href: ROUTES.RESTAURANTS_REGISTRATIONS,
+    icon: Building2,
+  },
+  {
+    label: 'Menu Management',
+    href: ROUTES.RESTAURANTS_MENUS,
+    icon: UtensilsCrossed,
+  },
+  {
+    label: 'Order Management',
+    href: ROUTES.RESTAURANTS_ORDERS,
+    icon: FileText,
+  },
+  {
+    label: 'Payouts & Settlements',
+    href: ROUTES.RESTAURANTS_PAYOUTS,
+    icon: CreditCard,
+  },
+] as const;
+
+export const GROCERY_STORE_SIDEBAR_ITEMS = [
+  {
+    label: 'Dashboard',
+    href: ROUTES.GROCERY_STORES_DASHBOARD,
+    icon: LayoutDashboard,
+  },
+  {
+    label: 'Store Management',
+    href: ROUTES.GROCERY_STORES_REGISTRATIONS,
+    icon: Building2,
+  },
+  {
+    label: 'Catalogue Management',
+    href: ROUTES.GROCERY_STORES_CATALOGUE,
+    icon: ShoppingBasket,
+  },
+  {
+    label: 'Order Management',
+    href: ROUTES.GROCERY_STORES_ORDERS,
+    icon: FileText,
+  },
+  {
+    label: 'Payouts & Settlements',
+    href: ROUTES.GROCERY_STORES_PAYOUTS,
+    icon: CreditCard,
+  },
+] as const;
+
+export const CAB_DRIVERS_SIDEBAR_ITEMS = [
+  {
+    label: 'Dashboard',
+    href: ROUTES.CAB_DRIVERS_DASHBOARD,
+    icon: LayoutDashboard,
+  },
+  {
+    label: 'Drivers Management',
+    href: ROUTES.CAB_DRIVERS_DRIVERS,
+    icon: Users,
+  },
+  {
+    label: 'Booking Management',
+    href: ROUTES.CAB_DRIVERS_BOOKINGS,
+    icon: MapPin,
+  },
+  {
+    label: 'Driver Settlements',
+    href: ROUTES.CAB_DRIVERS_SETTLEMENTS,
+    icon: CreditCard,
+  },
+] as const;
+
+export const DRIVER_VERIFICATION_SIDEBAR_ITEMS = [
+  {
+    label: 'Cab Drivers',
+    href: ROUTES.DRIVER_VERIFICATION,
+    icon: Camera,
+  },
+  {
+    label: 'Food & Grocery Drivers',
+    href: ROUTES.DRIVER_VERIFICATION_FOOD_GROCERY,
+    icon: Users,
+  },
+] as const;
+
+export const FOOD_GROCERY_DRIVERS_SIDEBAR_ITEMS = [
+  {
+    label: 'Drivers Management',
+    href: ROUTES.FOOD_GROCERY_DRIVERS,
+    icon: Users,
   },
 ] as const;
 

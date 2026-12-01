@@ -95,6 +95,7 @@ export interface RideDetail extends RideListItem {
 export interface RideFilterParams extends PaginatedQuery {
   status?: RideStatus;
   driverId?: string;
+  driverType?: string;
   userId?: string;
   disputed?: boolean;
   isActive?: boolean;
