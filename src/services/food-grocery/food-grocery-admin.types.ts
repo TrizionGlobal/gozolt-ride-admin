@@ -16,8 +16,35 @@ export interface FGCategory {
   id: string;
   name: string;
   description: string | null;
-  sortOrder: number;
+  sortOrder?: number;
+  displayOrder?: number;
   isActive: boolean;
+  _count?: { products: number };
+}
+
+export interface FGProductVariant {
+  id: string;
+  name: string;
+  price: number;
+  isAvailable?: boolean;
+  isDefault?: boolean;
+}
+
+export interface FGModifierOption {
+  id: string;
+  name: string;
+  price: number;
+  isAvailable: boolean;
+  isDefault?: boolean;
+}
+
+export interface FGModifierGroup {
+  id: string;
+  name: string;
+  isRequired: boolean;
+  minSelect?: number;
+  maxSelect: number;
+  options: FGModifierOption[];
 }
 
 export interface FGProduct {
@@ -25,9 +52,27 @@ export interface FGProduct {
   name: string;
   description: string | null;
   price: number;
+  basePrice?: number;
+  offerPrice?: number | null;
+  unitText?: string | null;
+  stockStatus?: string | null;
+  availableQuantity?: number;
   isAvailable: boolean;
+  isPopular?: boolean;
+  dietaryTags?: string[];
   imageUrl: string | null;
-  category: { name: string } | null;
+  category: { id?: string; name: string } | null;
+  variants?: FGProductVariant[];
+  modifierGroups?: FGModifierGroup[];
+}
+
+export interface FGBusinessRating {
+  id: string;
+  businessRating?: number | null;
+  rating?: number | null;
+  comment?: string | null;
+  createdAt: string;
+  user?: { firstName?: string | null; lastName?: string | null } | null;
 }
 
 export interface FGOrderSummary {
@@ -73,14 +118,22 @@ export interface FGBusinessDetail extends FGBusinessListItem {
   description: string | null;
   coverImageUrl: string | null;
   deliveryFee: number;
+  serviceFee?: number;
   minimumOrder: number;
-  estimatedDeliveryTime: number;
+  estimatedDeliveryTime: number | string;
+  preparationTime?: string | null;
+  priceLevel?: string | null;
+  offerText?: string | null;
+  storeType?: string | null;
+  cuisines?: string[];
   isOpen: boolean;
   openingHours: any;
+  operatingHours?: any;
   tags: string[];
   categories: FGCategory[];
   products: FGProduct[];
   orders: FGOrderSummary[];
+  ratings?: FGBusinessRating[];
 }
 
 export interface FGOrderListItem {
@@ -123,6 +176,7 @@ export interface FGBusinessListParams {
 export interface FGOrderListParams {
   status?: string;
   businessId?: string;
+  businessType?: 'RESTAURANT' | 'GROCERY_STORE';
   search?: string;
   page?: number;
   limit?: number;

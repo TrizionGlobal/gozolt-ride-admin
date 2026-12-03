@@ -24,6 +24,8 @@ import {
   UtensilsCrossed,
   Eye,
   Loader2,
+  Search,
+  Layers,
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -32,7 +34,7 @@ import { useFGBusinessDetail } from '@/hooks/use-food-grocery-admin';
 import { foodGroceryAdminService } from '@/services/food-grocery/food-grocery-admin.service';
 import { supplierService } from '@/services/admin/supplier.service';
 import { toast } from 'sonner';
-import { cn } from '@/lib/utils';
+import { cn, formatDate } from '@/lib/utils';
 import type { FGBusinessDetail, FGOrderStatus } from '@/services/food-grocery/food-grocery-admin.types';
 
 const ORDER_STATUS_COLORS: Record<string, string> = {
@@ -57,7 +59,9 @@ export function FGBusinessDetailPage({ backHref, backLabel }: FGBusinessDetailPa
   const id = params?.id as string;
   const { data: business, loading, error } = useFGBusinessDetail(id);
   const [actionLoading, setActionLoading] = useState(false);
-  const [activeTab, setActiveTab] = useState<'overview' | 'menu' | 'orders' | 'supplier'>('overview');
+  const [activeTab, setActiveTab] = useState<'menu' | 'details'>('menu');
+  const [menuSearch, setMenuSearch] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('ALL');
 
   const handleToggleActive = async () => {
     if (!business) return;
@@ -106,10 +110,59 @@ export function FGBusinessDetailPage({ backHref, backLabel }: FGBusinessDetailPa
   if (loading) {
     return (
       <div className="space-y-6">
-        <Skeleton className="h-8 w-48 bg-[#2A2A2A]" />
-        <Skeleton className="h-48 w-full bg-[#2A2A2A]" />
-        <div className="grid grid-cols-3 gap-4">
-          {[1, 2, 3].map((i) => <Skeleton key={i} className="h-24 bg-[#2A2A2A]" />)}
+        <Skeleton className="h-5 w-44 bg-[#2A2A2A]" />
+
+        {/* Header Card Skeleton */}
+        <div className="rounded-2xl border border-[#2A2A2A] bg-[#141414] p-6">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-center gap-4">
+              <Skeleton className="h-16 w-16 rounded-xl bg-[#2A2A2A]" />
+              <div className="space-y-2.5">
+                <div className="flex items-center gap-2">
+                  <Skeleton className="h-6 w-36 bg-[#2A2A2A]" />
+                  <Skeleton className="h-5 w-20 rounded-full bg-[#2A2A2A]" />
+                  <Skeleton className="h-5 w-16 rounded-full bg-[#2A2A2A]" />
+                </div>
+                <div className="flex flex-wrap items-center gap-3">
+                  <Skeleton className="h-3.5 w-32 bg-[#2A2A2A]" />
+                  <Skeleton className="h-3.5 w-28 bg-[#2A2A2A]" />
+                  <Skeleton className="h-3.5 w-36 bg-[#2A2A2A]" />
+                </div>
+              </div>
+            </div>
+            <Skeleton className="h-9 w-28 rounded-lg bg-[#2A2A2A]" />
+          </div>
+        </div>
+
+        {/* 4 KPI Cards Skeleton */}
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+          {[1, 2, 3, 4].map((i) => (
+            <div key={i} className="rounded-xl border border-[#2A2A2A] bg-[#141414] p-4 space-y-3 flex flex-col items-center">
+              <Skeleton className="h-3 w-20 bg-[#2A2A2A]" />
+              <Skeleton className="h-7 w-14 bg-[#2A2A2A]" />
+            </div>
+          ))}
+        </div>
+
+        {/* Tabs Skeleton */}
+        <div className="flex items-center gap-4 border-b border-[#2A2A2A] pb-2.5">
+          <Skeleton className="h-5 w-28 bg-[#2A2A2A]" />
+          <Skeleton className="h-5 w-32 bg-[#2A2A2A]" />
+        </div>
+
+        {/* Content Cards Skeleton */}
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          {[1, 2].map((i) => (
+            <div key={i} className="rounded-xl border border-[#2A2A2A] bg-[#141414] p-5 space-y-3">
+              <Skeleton className="h-4 w-32 bg-[#2A2A2A]" />
+              {[1, 2, 3, 4].map((row) => (
+                <div key={row} className="flex justify-between py-1.5 border-b border-[#1E1E1E] last:border-0">
+                  <Skeleton className="h-3.5 w-24 bg-[#2A2A2A]" />
+                  <Skeleton className="h-3.5 w-28 bg-[#2A2A2A]" />
+                </div>
+              ))}
+            </div>
+          ))}
         </div>
       </div>
     );
@@ -272,7 +325,7 @@ export function FGBusinessDetailPage({ backHref, backLabel }: FGBusinessDetailPa
           { label: 'Min Order', value: `€${Number(business.minimumOrder ?? 0).toFixed(2)}`, color: 'emerald' },
         ].map((s) => (
           <div key={s.label} className="rounded-xl border border-[#2A2A2A] bg-[#141414] p-4 text-center">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">{s.label}</p>
+            <p className="text-xs font-semibold capitalize tracking-wide text-[#6B7280]">{s.label}</p>
             <p className="mt-2 text-2xl font-bold text-[#FCD223]">{s.value}</p>
           </div>
         ))}
@@ -281,10 +334,11 @@ export function FGBusinessDetailPage({ backHref, backLabel }: FGBusinessDetailPa
       {/* Tabs */}
       <div className="flex items-center gap-1 border-b border-[#2A2A2A]">
         {[
-          { key: 'overview', label: 'Overview' },
           { key: 'menu', label: 'Menu / Catalogue' },
-          { key: 'orders', label: 'Recent Orders' },
-          { key: 'supplier', label: 'Supplier Info' },
+          {
+            key: 'details',
+            label: business.businessType === 'GROCERY_STORE' ? 'Store Details' : 'Restaurant Details',
+          },
         ].map((tab) => (
           <button
             key={tab.key}
@@ -306,201 +360,428 @@ export function FGBusinessDetailPage({ backHref, backLabel }: FGBusinessDetailPa
       </div>
 
       {/* Tab Contents */}
-      {activeTab === 'overview' && (
-        <div className="space-y-4">
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <div className="rounded-xl border border-[#2A2A2A] bg-[#141414] p-5 space-y-3">
-              <h3 className="text-sm font-semibold uppercase tracking-wider text-[#6B7280]">Business Info</h3>
-              <InfoRow label="Business Type" value={business.businessType} />
-              <InfoRow label="Operational Status" value={business.status} />
-              <InfoRow label="Delivery Fee" value={`€${Number(business.deliveryFee ?? 0).toFixed(2)}`} />
-              <InfoRow label="Min Order" value={`€${Number(business.minimumOrder ?? 0).toFixed(2)}`} />
-              <InfoRow label="Est. Delivery" value={`${business.estimatedDeliveryTime ?? 30} mins`} />
-              {business.cuisineTypes?.length > 0 && (
-                <InfoRow label="Cuisine / Categories" value={business.cuisineTypes.join(', ')} />
-              )}
-              {business.tags?.length > 0 && (
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {business.tags.map((tag) => (
-                    <Badge key={tag} variant="outline" className="border-[#2A2A2A] text-xs text-[#9CA3AF]">
-                      <Tag className="mr-1 h-3 w-3" />{tag}
-                    </Badge>
-                  ))}
-                </div>
-              )}
-            </div>
-            <div className="rounded-xl border border-[#2A2A2A] bg-[#141414] p-5 space-y-3">
-              <h3 className="text-sm font-semibold uppercase tracking-wider text-[#6B7280]">Location</h3>
-              <InfoRow label="Address" value={business.address} />
-              <InfoRow label="City" value={business.city} />
-              <InfoRow label="Latitude" value={String(business.latitude)} />
-              <InfoRow label="Longitude" value={String(business.longitude)} />
-              <InfoRow label="Slug" value={business.slug} />
-              <InfoRow label="Registered" value={new Date(business.createdAt).toLocaleDateString()} />
-            </div>
-          </div>
-        </div>
-      )}
+      {activeTab === 'details' && (() => {
+        const rawHours = business.operatingHours ?? business.openingHours;
+        const hoursRows: Array<{ day: string; label: string }> = [];
+        if (Array.isArray(rawHours)) {
+          for (const h of rawHours) {
+            const dayName = h.day || h.dayOfWeek || 'Day';
+            const closed = Boolean(h.isClosed || h.closed);
+            hoursRows.push({
+              day: String(dayName),
+              label: closed ? 'Closed' : `${h.open || h.openTime || '09:00'} – ${h.close || h.closeTime || '22:00'}`,
+            });
+          }
+        } else if (rawHours && typeof rawHours === 'object') {
+          for (const [dayKey, val] of Object.entries(rawHours as Record<string, any>)) {
+            if (typeof val === 'string') {
+              hoursRows.push({ day: dayKey, label: val });
+            } else if (val && typeof val === 'object') {
+              const closed = Boolean(val.isClosed || val.closed || val.isOpen === false);
+              hoursRows.push({
+                day: dayKey,
+                label: closed
+                  ? 'Closed'
+                  : `${val.open || val.openTime || '09:00'} – ${val.close || val.closeTime || '22:00'}`,
+              });
+            }
+          }
+        }
 
-      {activeTab === 'menu' && (
-        <div className="space-y-4">
-          {/* Categories */}
-          {business.categories?.length > 0 && (
-            <div className="rounded-xl border border-[#2A2A2A] bg-[#141414] p-5">
-              <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-[#6B7280]">
-                Categories ({business.categories.length})
-              </h3>
-              <div className="flex flex-wrap gap-2">
-                {business.categories.map((cat) => (
-                  <Badge key={cat.id} variant="outline" className="border-[#2A2A2A] text-sm text-[#9CA3AF]">
-                    {cat.name}
-                  </Badge>
-                ))}
-              </div>
-            </div>
-          )}
 
-          {/* Products */}
-          <div className="rounded-xl border border-[#2A2A2A] bg-[#141414]">
-            <div className="border-b border-[#2A2A2A] px-5 py-3">
-              <h3 className="text-sm font-semibold uppercase tracking-wider text-[#6B7280]">
-                Products / Items ({business.products?.length ?? 0})
-              </h3>
-            </div>
-            {business.products?.length === 0 ? (
-              <div className="py-12 text-center text-[#6B7280]">No products listed yet</div>
-            ) : (
-              <div className="divide-y divide-[#1E1E1E]">
-                {business.products?.map((product) => (
-                  <div key={product.id} className="flex items-center gap-4 px-5 py-3">
-                    {product.imageUrl ? (
-                      <Image
-                        src={product.imageUrl}
-                        alt={product.name}
-                        width={48}
-                        height={48}
-                        className="h-12 w-12 rounded-lg object-cover border border-[#2A2A2A]"
-                      />
-                    ) : (
-                      <div className="flex h-12 w-12 items-center justify-center rounded-lg border border-[#2A2A2A] bg-[#1E1E1E]">
-                        <Package className="h-5 w-5 text-[#52525B]" />
-                      </div>
-                    )}
-                    <div className="flex-1">
-                      <p className="font-semibold text-white">{product.name}</p>
-                      <p className="text-xs text-[#6B7280]">{product.category?.name ?? '—'}</p>
-                    </div>
-                    <div className="text-right">
-                      <p className="font-semibold text-[#FCD223]">€{Number(product.price).toFixed(2)}</p>
-                      <Badge
-                        variant="outline"
-                        className={cn(
-                          'mt-1 text-xs',
-                          product.isAvailable
-                            ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400'
-                            : 'border-red-500/30 bg-red-500/10 text-red-400',
-                        )}
-                      >
-                        {product.isAvailable ? 'Available' : 'Unavailable'}
+        return (
+          <div className="space-y-4">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <div className="rounded-xl border border-[#2A2A2A] bg-[#141414] p-5 space-y-3">
+                <h3 className="text-sm font-semibold capitalize tracking-wide text-[#6B7280]">Business Info</h3>
+                <InfoRow label="Business Type" value={business.businessType === 'RESTAURANT' ? 'Restaurant' : 'Grocery Store'} />
+                <InfoRow label="Operational Status" value={business.status} />
+                <InfoRow label="Min Order" value={`€${Number(business.minimumOrder ?? 0).toFixed(2)}`} />
+                <InfoRow label="Preparation Time" value={business.preparationTime || '15–20 min'} />
+                {business.storeType && <InfoRow label="Store Type" value={business.storeType} />}
+                {business.offerText && <InfoRow label="Active Offer" value={business.offerText} />}
+                {(business.cuisineTypes?.length > 0 || (business.cuisines?.length ?? 0) > 0) && (
+                  <InfoRow
+                    label="Cuisines / Specialties"
+                    value={(business.cuisineTypes?.length ? business.cuisineTypes : business.cuisines ?? []).join(', ')}
+                  />
+                )}
+                {business.tags?.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {business.tags.map((tag) => (
+                      <Badge key={tag} variant="outline" className="border-[#2A2A2A] text-xs text-[#9CA3AF]">
+                        <Tag className="mr-1 h-3 w-3" />{tag}
                       </Badge>
-                    </div>
+                    ))}
                   </div>
-                ))}
+                )}
               </div>
-            )}
-          </div>
-        </div>
-      )}
 
-      {activeTab === 'orders' && (
-        <div className="rounded-xl border border-[#2A2A2A] bg-[#141414]">
-          <div className="border-b border-[#2A2A2A] px-5 py-3">
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-[#6B7280]">
-              Recent Orders (Last 10)
-            </h3>
-          </div>
-          {business.orders?.length === 0 ? (
-            <div className="py-12 text-center text-[#6B7280]">No orders yet</div>
-          ) : (
-            <div className="divide-y divide-[#1E1E1E]">
-              {business.orders?.map((order) => (
-                <div key={order.id} className="flex items-center justify-between px-5 py-3">
-                  <div>
-                    <p className="font-semibold text-white">
-                      {order.formattedBookingId ?? order.id.substring(0, 8) + '...'}
-                    </p>
-                    <p className="text-xs text-[#6B7280]">
-                      {new Date(order.createdAt).toLocaleDateString()} · {order.paymentMethod}
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <p className="font-semibold text-white">€{Number(order.totalAmount).toFixed(2)}</p>
-                    <Badge
-                      variant="outline"
-                      className={cn('text-xs', ORDER_STATUS_COLORS[order.status] ?? 'border-zinc-500/30 text-zinc-400')}
-                    >
-                      {order.status}
-                    </Badge>
-                  </div>
-                </div>
-              ))}
+              <div className="rounded-xl border border-[#2A2A2A] bg-[#141414] p-5 space-y-3">
+                <h3 className="text-sm font-semibold capitalize tracking-wide text-[#6B7280]">Location &amp; Contact</h3>
+                <InfoRow label="Address" value={business.address} />
+                <InfoRow label="City" value={business.city} />
+                <InfoRow label="Phone" value={business.phone || business.supplier?.contactPhone || '—'} />
+                <InfoRow label="Email" value={business.supplier?.email || '—'} />
+                <InfoRow label="Registered" value={formatDate(business.createdAt)} />
+              </div>
             </div>
-          )}
-        </div>
-      )}
 
-      {activeTab === 'supplier' && (
-        <div className="rounded-xl border border-[#2A2A2A] bg-[#141414] p-5 space-y-3">
-          <h3 className="text-sm font-semibold uppercase tracking-wider text-[#6B7280]">Supplier Registration Info</h3>
-          {business.supplier ? (
-            <>
-              <InfoRow label="Company Name" value={business.supplier.companyName} />
-              <InfoRow label="Email" value={business.supplier.email} />
-              <InfoRow label="Phone" value={business.supplier.contactPhone ?? '—'} />
-              <InfoRow label="Supplier ID" value={business.supplier.id} mono />
-              <InfoRow label="Supplier Status">
-                <Badge
-                  variant="outline"
-                  className={cn(
-                    'text-xs font-semibold',
-                    supplierStatus === 'ACTIVE'
-                      ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400'
-                      : supplierStatus === 'PENDING_VERIFICATION'
-                      ? 'border-amber-500/30 bg-amber-500/10 text-amber-400'
-                      : 'border-red-500/30 bg-red-500/10 text-red-400',
-                  )}
-                >
-                  {supplierStatus ?? '—'}
-                </Badge>
-              </InfoRow>
-              <InfoRow label="Registered On" value={new Date(business.supplier.createdAt).toLocaleDateString()} />
-              {isPendingApproval && (
-                <div className="mt-4 flex gap-3 pt-3 border-t border-[#2A2A2A]">
-                  <Button
-                    className="bg-emerald-600 text-white hover:bg-emerald-500"
-                    onClick={handleApproveSupplier}
-                    disabled={actionLoading}
-                  >
-                    <ShieldCheck className="mr-2 h-4 w-4" />
-                    Approve Supplier
-                  </Button>
-                  <Button
-                    variant="outline"
-                    className="border-red-500/30 text-red-400 hover:bg-red-500/10"
-                    onClick={handleRejectSupplier}
-                    disabled={actionLoading}
-                  >
-                    <ShieldX className="mr-2 h-4 w-4" />
-                    Reject Supplier
-                  </Button>
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              {/* Operating Hours */}
+              <div className="rounded-xl border border-[#2A2A2A] bg-[#141414] p-5">
+                <div className="mb-3 flex items-center gap-2">
+                  <Clock className="h-4 w-4 text-[#FACC15]" />
+                  <h3 className="text-sm font-semibold capitalize tracking-wide text-[#6B7280]">
+                    Operating Hours
+                  </h3>
+                </div>
+                {hoursRows.length === 0 ? (
+                  <p className="text-sm text-[#9CA3AF]">Standard operating hours (not customized).</p>
+                ) : (
+                  <div className="divide-y divide-[#1E1E1E]">
+                    {hoursRows.map((row) => (
+                      <div key={row.day} className="flex items-center justify-between py-2 text-sm">
+                        <span className="capitalize text-[#9CA3AF]">{row.day}</span>
+                        <span className={row.label === 'Closed' ? 'text-red-400 font-medium' : 'text-white font-medium'}>
+                          {row.label}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Ratings & Reviews */}
+              <div className="rounded-xl border border-[#2A2A2A] bg-[#141414] p-5">
+                <div className="mb-3 flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
+                    <h3 className="text-sm font-semibold capitalize tracking-wide text-[#6B7280]">
+                      Ratings &amp; Reviews
+                    </h3>
+                  </div>
+                  <span className="text-sm font-bold text-[#FACC15]">
+                    {business.rating ? Number(business.rating).toFixed(1) : '5.0'} ({business.ratingCount ?? 0} reviews)
+                  </span>
+                </div>
+                {!business.ratings || business.ratings.length === 0 ? (
+                  <p className="text-sm text-[#9CA3AF]">No customer reviews submitted yet.</p>
+                ) : (
+                  <div className="divide-y divide-[#1E1E1E] max-h-60 overflow-y-auto">
+                    {business.ratings.map((rev) => {
+                      const score = rev.businessRating ?? rev.rating ?? 5;
+                      const customerName = rev.user
+                        ? `${rev.user.firstName ?? ''} ${rev.user.lastName ?? ''}`.trim() || 'Customer'
+                        : 'Customer';
+                      return (
+                        <div key={rev.id} className="py-2.5">
+                          <div className="flex items-center justify-between text-xs">
+                            <span className="font-semibold text-white">{customerName}</span>
+                            <span className="flex items-center gap-1 text-amber-400">
+                              <Star className="h-3 w-3 fill-amber-400" />
+                              {Number(score).toFixed(1)}
+                            </span>
+                          </div>
+                          {rev.comment && (
+                            <p className="mt-1 text-xs text-[#9CA3AF]">{rev.comment}</p>
+                          )}
+                          <p className="mt-0.5 text-[11px] text-[#6B7280]">
+                            {formatDate(rev.createdAt)}
+                          </p>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        );
+      })()}
+
+      {activeTab === 'menu' && (() => {
+        const categories = business.categories ?? [];
+        const products = business.products ?? [];
+
+        const filteredProducts = products.filter((p) => {
+          const matchesCat =
+            selectedCategory === 'ALL' || (p.category?.name ?? 'Uncategorized') === selectedCategory;
+          const q = menuSearch.trim().toLowerCase();
+          const matchesSearch =
+            !q ||
+            p.name.toLowerCase().includes(q) ||
+            (p.description ?? '').toLowerCase().includes(q) ||
+            (p.category?.name ?? '').toLowerCase().includes(q);
+          return matchesCat && matchesSearch;
+        });
+
+        const addonRows = products.flatMap((p) =>
+          (p.modifierGroups ?? []).flatMap((g) =>
+            (g.options ?? []).map((opt) => ({
+              id: `${p.id}-${g.id}-${opt.id}`,
+              itemName: p.name,
+              groupName: g.name,
+              isRequired: g.isRequired,
+              maxSelect: g.maxSelect,
+              optionName: opt.name,
+              price: Number(opt.price ?? 0),
+              isAvailable: opt.isAvailable,
+            })),
+          ),
+        );
+
+        return (
+          <div className="space-y-6">
+            {/* Categories Table */}
+            <div className="rounded-xl border border-[#2A2A2A] bg-[#141414] overflow-hidden">
+              <div className="border-b border-[#2A2A2A] px-5 py-3.5 flex items-center justify-between">
+                <h3 className="text-sm font-semibold capitalize tracking-wide text-[#6B7280]">
+                  Categories ({categories.length})
+                </h3>
+              </div>
+              {categories.length === 0 ? (
+                <div className="py-10 text-center text-sm text-[#6B7280]">No categories added yet</div>
+              ) : (
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-sm">
+                    <thead className="border-b border-[#2A2A2A] bg-[#0A0A0A] text-xs capitalize text-[#6B7280]">
+                      <tr>
+                        <th className="px-5 py-3">Category Name</th>
+                        <th className="px-5 py-3">Description</th>
+                        <th className="px-5 py-3 text-center">Order</th>
+                        <th className="px-5 py-3 text-center">Items</th>
+                        <th className="px-5 py-3 text-right">Status</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#1E1E1E]">
+                      {categories.map((cat) => (
+                        <tr key={cat.id} className="hover:bg-[#1A1A1A]/50">
+                          <td className="px-5 py-3 font-semibold text-white">{cat.name}</td>
+                          <td className="px-5 py-3 text-xs text-[#9CA3AF]">{cat.description || '—'}</td>
+                          <td className="px-5 py-3 text-center text-[#9CA3AF]">
+                            {cat.displayOrder ?? cat.sortOrder ?? 0}
+                          </td>
+                          <td className="px-5 py-3 text-center font-medium text-white">
+                            {cat._count?.products ??
+                              products.filter((p) => p.category?.id === cat.id || p.category?.name === cat.name).length}
+                          </td>
+                          <td className="px-5 py-3 text-right">
+                            <Badge
+                              variant="outline"
+                              className={cn(
+                                'text-xs',
+                                cat.isActive !== false
+                                  ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400'
+                                  : 'border-red-500/30 bg-red-500/10 text-red-400',
+                              )}
+                            >
+                              {cat.isActive !== false ? 'Active' : 'Inactive'}
+                            </Badge>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
               )}
-            </>
-          ) : (
-            <p className="text-sm text-[#6B7280]">No supplier info available</p>
-          )}
-        </div>
-      )}
+            </div>
+
+            {/* Menu Items / Products Table */}
+            <div className="rounded-xl border border-[#2A2A2A] bg-[#141414] overflow-hidden">
+              <div className="flex flex-col gap-3 border-b border-[#2A2A2A] px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+                <h3 className="text-sm font-semibold capitalize tracking-wide text-[#6B7280]">
+                  Menu Items / Products ({filteredProducts.length})
+                </h3>
+                <div className="flex flex-wrap items-center gap-2">
+                  <div className="relative">
+                    <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#6B7280]" />
+                    <input
+                      type="text"
+                      value={menuSearch}
+                      onChange={(e) => setMenuSearch(e.target.value)}
+                      placeholder="Search items..."
+                      className="h-8 w-48 rounded-md border border-[#2A2A2A] bg-[#0A0A0A] pl-8 pr-3 text-xs text-white placeholder:text-[#6B7280] focus:border-[#FACC15] focus:outline-none"
+                    />
+                  </div>
+                  <select
+                    value={selectedCategory}
+                    onChange={(e) => setSelectedCategory(e.target.value)}
+                    className="h-8 rounded-md border border-[#2A2A2A] bg-[#0A0A0A] px-2.5 text-xs text-[#9CA3AF] focus:border-[#FACC15] focus:outline-none"
+                  >
+                    <option value="ALL">All Categories</option>
+                    {categories.map((c) => (
+                      <option key={c.id} value={c.name}>
+                        {c.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              {filteredProducts.length === 0 ? (
+                <div className="py-12 text-center text-sm text-[#6B7280]">No items match your filter</div>
+              ) : (
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-sm">
+                    <thead className="border-b border-[#2A2A2A] bg-[#0A0A0A] text-xs capitalize text-[#6B7280]">
+                      <tr>
+                        <th className="px-5 py-3">Item</th>
+                        <th className="px-5 py-3">Category</th>
+                        <th className="px-5 py-3">Price</th>
+                        <th className="px-5 py-3">Add-ons</th>
+                        <th className="px-5 py-3 text-right">Availability</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#1E1E1E]">
+                      {filteredProducts.map((product) => {
+                        const basePrice = Number(product.basePrice ?? product.price ?? 0);
+                        const offerPrice = product.offerPrice != null ? Number(product.offerPrice) : null;
+                        const groups = product.modifierGroups ?? [];
+                        const totalOptions = groups.reduce((acc, g) => acc + (g.options?.length ?? 0), 0);
+
+                        return (
+                          <tr key={product.id} className="hover:bg-[#1A1A1A]/50 align-top">
+                            <td className="px-5 py-3.5">
+                              <div className="flex items-start gap-3">
+                                {product.imageUrl ? (
+                                  <Image
+                                    src={product.imageUrl}
+                                    alt={product.name}
+                                    width={44}
+                                    height={44}
+                                    className="h-11 w-11 shrink-0 rounded-lg border border-[#2A2A2A] object-cover"
+                                  />
+                                ) : (
+                                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[#2A2A2A] bg-[#1E1E1E]">
+                                    <Package className="h-5 w-5 text-[#52525B]" />
+                                  </div>
+                                )}
+                                <div className="min-w-0">
+                                  <p className="font-semibold text-white">{product.name}</p>
+                                  {product.description && (
+                                    <p className="mt-0.5 line-clamp-2 max-w-xs text-xs text-[#6B7280]">
+                                      {product.description}
+                                    </p>
+                                  )}
+                                </div>
+                              </div>
+                            </td>
+                            <td className="px-5 py-3.5 text-xs text-[#D1D5DB]">
+                              {product.category?.name ?? '—'}
+                            </td>
+                            <td className="px-5 py-3.5">
+                              {offerPrice != null && offerPrice < basePrice ? (
+                                <div>
+                                  <span className="font-semibold text-[#FCD223]">€{offerPrice.toFixed(2)}</span>
+                                  <span className="ml-1.5 text-xs text-[#6B7280] line-through">
+                                    €{basePrice.toFixed(2)}
+                                  </span>
+                                </div>
+                              ) : (
+                                <span className="font-semibold text-[#FCD223]">€{basePrice.toFixed(2)}</span>
+                              )}
+                            </td>
+                            <td className="px-5 py-3.5">
+                              {groups.length === 0 ? (
+                                <span className="text-xs text-[#6B7280]">None</span>
+                              ) : (
+                                <div className="space-y-1">
+                                  <span className="inline-flex items-center gap-1 text-xs font-medium text-white">
+                                    <Layers className="h-3 w-3 text-[#FACC15]" />
+                                    {groups.length} group{groups.length === 1 ? '' : 's'} ({totalOptions} options)
+                                  </span>
+                                  <div className="flex flex-wrap gap-1">
+                                    {groups.map((g) => (
+                                      <span
+                                        key={g.id}
+                                        className="rounded bg-[#1E1E1E] px-1.5 py-0.5 text-[10px] text-[#9CA3AF]"
+                                      >
+                                        {g.name}
+                                      </span>
+                                    ))}
+                                  </div>
+                                </div>
+                              )}
+                            </td>
+                            <td className="px-5 py-3.5 text-right">
+                              <Badge
+                                variant="outline"
+                                className={cn(
+                                  'text-xs',
+                                  product.isAvailable
+                                    ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400'
+                                    : 'border-red-500/30 bg-red-500/10 text-red-400',
+                                )}
+                              >
+                                {product.isAvailable ? 'Available' : 'Unavailable'}
+                              </Badge>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
+
+            {/* Add-ons & Modifiers Table */}
+            <div className="rounded-xl border border-[#2A2A2A] bg-[#141414] overflow-hidden">
+              <div className="border-b border-[#2A2A2A] px-5 py-3.5">
+                <h3 className="text-sm font-semibold capitalize tracking-wide text-[#6B7280]">
+                  Add-ons &amp; Modifier Options ({addonRows.length})
+                </h3>
+              </div>
+              {addonRows.length === 0 ? (
+                <div className="py-10 text-center text-sm text-[#6B7280]">
+                  No add-ons or modifiers configured for this partner
+                </div>
+              ) : (
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-sm">
+                    <thead className="border-b border-[#2A2A2A] bg-[#0A0A0A] text-xs capitalize text-[#6B7280]">
+                      <tr>
+                        <th className="px-5 py-3">Linked Item</th>
+                        <th className="px-5 py-3">Add-on Group</th>
+                        <th className="px-5 py-3">Option Name</th>
+                        <th className="px-5 py-3">Price</th>
+                        <th className="px-5 py-3 text-right">Status</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#1E1E1E]">
+                      {addonRows.map((a) => (
+                        <tr key={a.id} className="hover:bg-[#1A1A1A]/50">
+                          <td className="px-5 py-3 font-medium text-white">{a.itemName}</td>
+                          <td className="px-5 py-3 text-xs text-[#D1D5DB]">{a.groupName}</td>
+                          <td className="px-5 py-3 text-white">{a.optionName}</td>
+
+                          <td className="px-5 py-3 font-medium text-[#FCD223]">
+                            {a.price > 0 ? `+€${a.price.toFixed(2)}` : 'Free'}
+                          </td>
+                          <td className="px-5 py-3 text-right">
+                            <Badge
+                              variant="outline"
+                              className={cn(
+                                'text-xs',
+                                a.isAvailable
+                                  ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400'
+                                  : 'border-red-500/30 bg-red-500/10 text-red-400',
+                              )}
+                            >
+                              {a.isAvailable ? 'Available' : 'Unavailable'}
+                            </Badge>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
+          </div>
+        );
+      })()}
     </div>
   );
 }

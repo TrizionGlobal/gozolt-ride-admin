@@ -12,19 +12,19 @@ import type {
   FGOrderListParams,
 } from '@/services/food-grocery/food-grocery-admin.types';
 
-export function useFGDashboard() {
+export function useFGDashboard(businessType?: 'RESTAURANT' | 'GROCERY_STORE') {
   const [data, setData] = useState<FGDashboardStats | null>(null);
   const [loading, setLoading] = useState(true);
 
   const fetch = useCallback(async () => {
     setLoading(true);
     try {
-      const result = await foodGroceryAdminService.getDashboardStats();
+      const result = await foodGroceryAdminService.getDashboardStats(businessType);
       setData(result);
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [businessType]);
 
   useEffect(() => { fetch(); }, [fetch]);
   return { data, loading, refetch: fetch };
@@ -80,7 +80,7 @@ export function useFGOrders(params: FGOrderListParams) {
     } finally {
       setLoading(false);
     }
-  }, [params.status, params.businessId, params.search, params.page, params.limit]);
+  }, [params.status, params.businessId, params.businessType, params.search, params.page, params.limit]);
 
   useEffect(() => { fetch(); }, [fetch]);
   return { data, loading, refetch: fetch };

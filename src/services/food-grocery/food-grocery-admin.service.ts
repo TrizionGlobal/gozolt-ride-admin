@@ -10,9 +10,11 @@ import type {
 } from './food-grocery-admin.types';
 
 export const foodGroceryAdminService = {
-  async getDashboardStats(): Promise<FGDashboardStats> {
+  async getDashboardStats(businessType?: 'RESTAURANT' | 'GROCERY_STORE'): Promise<FGDashboardStats> {
     try {
-      const { data } = await apiClient.get<FGDashboardStats>('/food-grocery/admin/dashboard');
+      const { data } = await apiClient.get<FGDashboardStats>('/food-grocery/admin/dashboard', {
+        params: businessType ? { businessType } : undefined,
+      });
       return data;
     } catch {
       return {

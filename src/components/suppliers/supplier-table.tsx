@@ -1,8 +1,15 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import { Switch } from '@/components/ui/switch';
-import { Loader2, Star } from 'lucide-react';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
+import { Loader2, Star, UtensilsCrossed, ShoppingBasket } from 'lucide-react';
 import { ServerSideTable, type ColumnDef } from '@/components/ui/server-side-table';
 import { SupplierStatusBadge } from './supplier-status-badge';
 import { SupplierActionsMenu } from './supplier-actions-menu';
@@ -47,12 +54,14 @@ export function SupplierTable({
   const [selectedSupplierId, setSelectedSupplierId] = useState<string | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [updatingBankDetailsId, setUpdatingBankDetailsId] = useState<string | null>(null);
+  const [previewImage, setPreviewImage] = useState<{ url: string; title: string } | null>(null);
 
   const isRental = serviceType === 'CAR_RENTAL' || serviceType === 'BIKE_RENTAL';
   const isAirportTransfer = serviceType === 'AIRPORT_TRANSFER';
-  const showVehicles = !isAirportTransfer;
-  const showDrivers = !isRental;
-  const showCancellationAndRevenue = !isRental && !isAirportTransfer;
+  const isFoodGrocery = serviceType === 'RESTAURANT' || serviceType === 'GROCERY_STORE';
+  const showVehicles = !isAirportTransfer && !isFoodGrocery;
+  const showDrivers = !isRental && !isFoodGrocery;
+  const showCancellationAndRevenue = !isRental && !isAirportTransfer && !isFoodGrocery;
 
   const handleViewDetail = (id: string) => {
     setSelectedSupplierId(id);
@@ -62,9 +71,59 @@ export function SupplierTable({
   const columns: ColumnDef<SupplierListItem>[] = [
     {
       key: 'company',
-      title: 'Company',
+      title: isFoodGrocery
+        ? serviceType === 'RESTAURANT'
+          ? 'Restaurant'
+          : 'Grocery Store'
+        : 'Company',
       render: (row) => (
-        <span className="text-sm font-medium text-white">{row.companyName}</span>
+        <div className="flex items-center gap-3">
+          {isFoodGrocery && (
+            row.fgBusiness?.imageUrl ? (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setPreviewImage({
+                    url: row.fgBusiness!.imageUrl!,
+                    title: row.fgBusiness!.name || row.companyName,
+                  });
+                }}
+                title="View profile image"
+                className="shrink-0 rounded-lg border border-[#2A2A2A] overflow-hidden hover:border-[#FACC15] transition-colors focus:outline-none"
+              >
+                <Image
+                  src={row.fgBusiness.imageUrl}
+                  alt={row.fgBusiness.name || row.companyName}
+                  width={38}
+                  height={38}
+                  className="h-9 w-9 object-cover"
+                />
+              </button>
+            ) : (
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#2A2A2A] bg-[#1A1A1A]">
+                {serviceType === 'GROCERY_STORE' ? (
+                  <ShoppingBasket className="h-4 w-4 text-green-400" />
+                ) : (
+                  <UtensilsCrossed className="h-4 w-4 text-orange-400" />
+                )}
+              </div>
+            )
+          )}
+          <div className="flex flex-col min-w-0">
+            <span className="truncate text-sm font-medium text-white">
+              {isFoodGrocery ? row.fgBusiness?.name || row.companyName : row.companyName}
+            </span>
+            {isFoodGrocery && (
+              <>
+                <span className="truncate text-xs text-[#6B7280]">{row.email}</span>
+                {row.contactPhone && (
+                  <span className="text-xs text-[#6B7280]">{row.contactPhone}</span>
+                )}
+              </>
+            )}
+          </div>
+        </div>
       ),
     },
     {
@@ -135,6 +194,44 @@ export function SupplierTable({
           key: 'drivers',
           title: 'Drivers',
           render: (row: SupplierListItem) => <span className="text-sm text-[#9CA3AF]">{row._count.drivers}</span>,
+        },
+      ]
+      : []),
+    ...(isFoodGrocery
+      ? [
+        {
+          key: 'location',
+          title: 'Location',
+          render: (row: SupplierListItem) => (
+            <span className="text-sm text-[#9CA3AF]">
+              {row.fgBusiness?.city || '—'}
+            </span>
+          ),
+        },
+        {
+          key: 'catalogue',
+          title: serviceType === 'RESTAURANT' ? 'Menu / Orders' : 'Items / Orders',
+          render: (row: SupplierListItem) => (
+            <span className="text-sm text-[#9CA3AF]">
+              {row.fgBusiness?._count?.products ?? 0} items · {row.fgBusiness?._count?.orders ?? 0} orders
+            </span>
+          ),
+        },
+        {
+          key: 'operationalStatus',
+          title: 'Store Status',
+          render: (row: SupplierListItem) => (
+            <span
+              className={cn(
+                'inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium',
+                row.fgBusiness?.status === 'OPEN'
+                  ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400'
+                  : 'border-[#2A2A2A] bg-[#1A1A1A] text-[#9CA3AF]',
+              )}
+            >
+              {row.fgBusiness?.status || '—'}
+            </span>
+          ),
         },
       ]
       : []),
@@ -236,6 +333,25 @@ export function SupplierTable({
         open={drawerOpen}
         onOpenChange={setDrawerOpen}
       />
+
+      <Dialog open={!!previewImage} onOpenChange={(open) => !open && setPreviewImage(null)}>
+        <DialogContent className="border-[#2A2A2A] bg-[#141414] text-white sm:max-w-lg">
+          <DialogHeader>
+            <DialogTitle className="text-white">{previewImage?.title} — Profile Image</DialogTitle>
+          </DialogHeader>
+          {previewImage && (
+            <div className="relative flex items-center justify-center overflow-hidden rounded-lg border border-[#2A2A2A] bg-[#0A0A0A] p-2">
+              <Image
+                src={previewImage.url}
+                alt={previewImage.title}
+                width={600}
+                height={400}
+                className="max-h-[65vh] w-auto rounded-md object-contain"
+              />
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
     </>
   );
 }

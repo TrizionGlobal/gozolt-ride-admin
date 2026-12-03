@@ -105,28 +105,133 @@ export function SupplierDetailDrawer({ supplierId, open, onOpenChange }: Supplie
             </div>
           )}
 
-          {!loading && supplier && (
-            <>
-              {/* Documents Card */}
-              <div className="bg-[#0A0A0A] border border-[#2A2A2A] rounded-lg p-4">
-                <div className="flex items-center gap-2 mb-4">
-                  <FileText className="h-4 w-4 text-[#FACC15]" />
-                  <h4 className="text-sm font-medium text-white">Uploaded Documents</h4>
+          {!loading && supplier && (() => {
+            const isFoodGrocery =
+              supplier.registeredService === 'RESTAURANT' ||
+              supplier.registeredService === 'GROCERY_STORE' ||
+              Boolean(supplier.fgBusiness);
+            const fgBiz = supplier.fgBusiness;
+
+            return (
+              <>
+                {/* Partner Registration & Contact Card */}
+                <div className="bg-[#0A0A0A] border border-[#2A2A2A] rounded-lg p-4">
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="flex items-center gap-2">
+                      <Building2 className="h-4 w-4 text-[#FACC15]" />
+                      <h4 className="text-sm font-medium text-white">Registration Details</h4>
+                    </div>
+                    {fgBiz && (
+                      <Link
+                        href={
+                          fgBiz.businessType === 'GROCERY_STORE'
+                            ? `/grocery-stores/${fgBiz.id}`
+                            : `/restaurants/${fgBiz.id}`
+                        }
+                        className="inline-flex items-center gap-1 text-xs font-medium text-[#FACC15] hover:underline"
+                      >
+                        View Menu &amp; Catalogue
+                        <ExternalLink className="h-3 w-3" />
+                      </Link>
+                    )}
+                  </div>
+                  <div className="grid grid-cols-2 gap-3 text-sm">
+                    <div>
+                      <p className="text-xs text-[#6B7280]">Company / Partner Name</p>
+                      <p className="text-white font-medium">{fgBiz?.name || supplier.companyName}</p>
+                    </div>
+                    <div>
+                      <p className="text-xs text-[#6B7280]">Contact Phone</p>
+                      <p className="text-white font-medium">{fgBiz?.phone || supplier.contactPhone || '—'}</p>
+                    </div>
+                    <div>
+                      <p className="text-xs text-[#6B7280]">VAT Number</p>
+                      <p className="text-white font-mono">{supplier.vatNumber || '—'}</p>
+                    </div>
+                    <div>
+                      <p className="text-xs text-[#6B7280]">Registered Date</p>
+                      <p className="text-white">{new Date(supplier.createdAt).toLocaleDateString()}</p>
+                    </div>
+                    {fgBiz && (
+                      <>
+                        {fgBiz.imageUrl && (
+                          <div className="col-span-2 flex items-center justify-between bg-[#141414] border border-[#2A2A2A] rounded-lg p-3">
+                            <div className="flex items-center gap-3">
+                              <img
+                                src={fgBiz.imageUrl}
+                                alt={fgBiz.name}
+                                className="h-12 w-12 rounded-lg border border-[#2A2A2A] object-cover"
+                              />
+                              <div>
+                                <p className="text-sm font-medium text-white">Profile Image</p>
+                                <p className="text-xs text-[#6B7280]">{fgBiz.name}</p>
+                              </div>
+                            </div>
+                            <Link
+                              href={fgBiz.imageUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="flex items-center gap-1.5 px-2.5 py-1.5 bg-[#2A2A2A] hover:bg-[#3A3A3A] rounded text-[#D4D4D8] transition-colors text-xs font-medium"
+                            >
+                              <Eye className="h-3.5 w-3.5" />
+                              View
+                            </Link>
+                          </div>
+                        )}
+                        <div className="col-span-2">
+                          <p className="text-xs text-[#6B7280]">Address &amp; City</p>
+                          <p className="text-white">
+                            {fgBiz.address}{fgBiz.city ? `, ${fgBiz.city}` : ''}
+                          </p>
+                        </div>
+                        <div>
+                          <p className="text-xs text-[#6B7280]">Operational Status</p>
+                          <p className="text-white font-medium">{fgBiz.status}</p>
+                        </div>
+                        <div>
+                          <p className="text-xs text-[#6B7280]">Catalogue &amp; Orders</p>
+                          <p className="text-white">
+                            {fgBiz._count?.categories ?? 0} categories · {fgBiz._count?.products ?? 0} items · {fgBiz._count?.orders ?? 0} orders
+                          </p>
+                        </div>
+                        <div>
+                          <p className="text-xs text-[#6B7280]">Min Order</p>
+                          <p className="text-white">
+                            €{Number(fgBiz.minimumOrder ?? 0).toFixed(2)}
+                          </p>
+                        </div>
+                        <div>
+                          <p className="text-xs text-[#6B7280]">Prep &amp; Delivery Time</p>
+                          <p className="text-white">
+                            {fgBiz.preparationTime || '15–20 min'} / {fgBiz.estimatedDeliveryTime || '25–35 min'}
+                          </p>
+                        </div>
+                      </>
+                    )}
+                  </div>
                 </div>
-                {(() => {
-                  const companyDocs = (documents || []).filter(doc => SUPPLIER_DOCUMENT_TYPES.some(t => t.type === doc.type));
-                  return companyDocs.length > 0 ? (
+
+                {/* Documents Card (all uploaded registration documents) */}
+                <div className="bg-[#0A0A0A] border border-[#2A2A2A] rounded-lg p-4">
+                  <div className="flex items-center gap-2 mb-4">
+                    <FileText className="h-4 w-4 text-[#FACC15]" />
+                    <h4 className="text-sm font-medium text-white">
+                      Uploaded Documents ({documents?.length ?? 0})
+                    </h4>
+                  </div>
+                  {documents && documents.length > 0 ? (
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      {companyDocs.map((doc) => {
-                        const typeLabel = SUPPLIER_DOCUMENT_TYPES.find(t => t.type === doc.type)?.label || doc.type;
+                      {documents.map((doc) => {
+                        const typeLabel =
+                          SUPPLIER_DOCUMENT_TYPES.find((t) => t.type === doc.type)?.label ||
+                          String(doc.type || 'Document').replace(/_/g, ' ');
                         return (
-                          <div key={doc.id} className="bg-[#141414] border border-[#2A2A2A] rounded-lg p-3 flex justify-between items-start">
-                            <div>
-                              <p className="text-sm font-medium text-white">{typeLabel}</p>
-                              <p className="text-xs text-[#9CA3AF] mt-1 line-clamp-1">{doc.fileName || 'Document'}</p>
+                          <div key={doc.id} className="bg-[#141414] border border-[#2A2A2A] rounded-lg p-3 flex justify-between items-center gap-2">
+                            <div className="min-w-0">
+                              <p className="text-sm font-medium text-white capitalize">{typeLabel.toLowerCase()}</p>
                             </div>
                             {doc.fileUrl && (
-                              <Link href={doc.fileUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 px-2.5 py-1.5 bg-[#2A2A2A] hover:bg-[#3A3A3A] rounded text-[#D4D4D8] transition-colors text-xs font-medium">
+                              <Link href={doc.fileUrl} target="_blank" rel="noopener noreferrer" className="shrink-0 flex items-center gap-1.5 px-2.5 py-1.5 bg-[#2A2A2A] hover:bg-[#3A3A3A] rounded text-[#D4D4D8] transition-colors text-xs font-medium">
                                 <Eye className="h-3.5 w-3.5" />
                                 View
                               </Link>
@@ -137,9 +242,8 @@ export function SupplierDetailDrawer({ supplierId, open, onOpenChange }: Supplie
                     </div>
                   ) : (
                     <p className="text-sm text-[#6B7280]">No documents uploaded.</p>
-                  );
-                })()}
-              </div>
+                  )}
+                </div>
 
               {/* Bank Details Card */}
               <div className="bg-[#0A0A0A] border border-[#2A2A2A] rounded-lg p-4">
@@ -220,8 +324,8 @@ export function SupplierDetailDrawer({ supplierId, open, onOpenChange }: Supplie
               )}
               */}
 
-              {/* Vehicle Type Breakdown Card */}
-              {supplier.vehicleTypeCounts && supplier.vehicleTypeCounts.length > 0 && (
+              {/* Vehicle Type Breakdown Card (Cab/Rentals only) */}
+              {!isFoodGrocery && supplier.vehicleTypeCounts && supplier.vehicleTypeCounts.length > 0 && (
                 <div className="bg-[#0A0A0A] border border-[#2A2A2A] rounded-lg p-4">
                   <div className="flex items-center gap-2 mb-4">
                     <Car className="h-4 w-4 text-[#FACC15]" />
@@ -238,8 +342,8 @@ export function SupplierDetailDrawer({ supplierId, open, onOpenChange }: Supplie
                 </div>
               )}
 
-              {/* Revenue Summary Card */}
-              {supplier.revenueSummary && (
+              {/* Revenue Summary Card (Cab/Fleet) */}
+              {!isFoodGrocery && supplier.revenueSummary && (
                 <div className="bg-[#0A0A0A] border border-[#2A2A2A] rounded-lg p-4">
                   <div className="flex items-center justify-between mb-4">
                     <div className="flex items-center gap-2">
@@ -288,8 +392,8 @@ export function SupplierDetailDrawer({ supplierId, open, onOpenChange }: Supplie
                 </div>
               )}
 
-              {/* User Cancellation Fees Card */}
-              {supplier.userCancellationFees !== undefined && (
+              {/* User Cancellation Fees Card (Cab only) */}
+              {!isFoodGrocery && supplier.userCancellationFees !== undefined && (
                 <div className="bg-[#0A0A0A] border border-[#2A2A2A] rounded-lg p-4">
                   <div className="flex items-center justify-between mb-2">
                     <div className="flex items-center gap-2">
@@ -312,8 +416,8 @@ export function SupplierDetailDrawer({ supplierId, open, onOpenChange }: Supplie
                 </div>
               )}
 
-              {/* Tip Pass-Through Card */}
-              {supplier.tipSummary && (
+              {/* Tip Pass-Through Card (Cab only) */}
+              {!isFoodGrocery && supplier.tipSummary && (
                 <div className="bg-[#0A0A0A] border border-[#2A2A2A] rounded-lg p-4">
                   <div className="flex items-center gap-2 mb-4">
                     <Coins className="h-4 w-4 text-[#FACC15]" />
@@ -376,7 +480,8 @@ export function SupplierDetailDrawer({ supplierId, open, onOpenChange }: Supplie
                 </div>
               )}
             </>
-          )}
+            );
+          })()}
         </div>
       </DialogContent>
 

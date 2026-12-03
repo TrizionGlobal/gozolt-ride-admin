@@ -38,6 +38,7 @@ export const ROUTES = {
   DRIVER_VERIFICATION: '/driver-verification',
   DRIVER_VERIFICATION_FOOD_GROCERY: '/driver-verification/food-grocery',
   FOOD_GROCERY_DRIVERS: '/food-grocery-drivers',
+  FOOD_GROCERY_DRIVERS_SETTLEMENTS: '/food-grocery-drivers/settlements',
   // SELFIE_REVIEW: '/selfie-review',
   RIDE_MANAGEMENT: '/ride-management',
   PAYMENTS: '/payments',
@@ -323,6 +324,11 @@ export const FOOD_GROCERY_DRIVERS_SIDEBAR_ITEMS = [
     label: 'Drivers Management',
     href: ROUTES.FOOD_GROCERY_DRIVERS,
     icon: Users,
+  },
+  {
+    label: 'Settlements',
+    href: ROUTES.FOOD_GROCERY_DRIVERS_SETTLEMENTS,
+    icon: CreditCard,
   },
 ] as const;
 

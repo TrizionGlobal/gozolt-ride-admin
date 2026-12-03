@@ -10,7 +10,7 @@ export default function GroceryStoreCataloguePage() {
       title="Grocery Catalogue Management"
       subtitle="Inspect items, pricing, inventory categories, and availability across all grocery stores."
       icon="🛒"
-      detailBase={ROUTES.FOOD_GROCERIES_STORES}
+      detailBase="/grocery-stores"
       emptyText="No grocery stores available to manage catalogue."
     />
   );

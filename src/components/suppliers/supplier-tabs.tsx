@@ -15,7 +15,6 @@ const tabs: { key: SupplierTab; label: string }[] = [
   { key: 'pending', label: 'Pending Approval' },
   { key: 'approved', label: 'Approved' },
   { key: 'suspended', label: 'Suspended' },
-  { key: 'rejected', label: 'Rejected' },
 ];
 
 export function SupplierTabs({ activeTab, onTabChange, pendingCount }: SupplierTabsProps) {

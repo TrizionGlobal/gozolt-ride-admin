@@ -10,7 +10,7 @@ export default function RestaurantMenusPage() {
       title="Restaurant Menu Management"
       subtitle="Inspect dishes, prices, categories, and availability across all restaurants."
       icon="🍽️"
-      detailBase={ROUTES.FOOD_GROCERIES_RESTAURANTS}
+      detailBase="/restaurants"
       emptyText="No restaurants available to manage menus."
     />
   );

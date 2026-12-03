@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { usePathname } from 'next/navigation';
 import {
   Search,
   ClipboardList,
@@ -50,6 +51,13 @@ const ORDER_STATUS_COLORS: Record<string, string> = {
 };
 
 export default function FoodGroceriesOrdersPage() {
+  const pathname = usePathname();
+  const scopedType: 'RESTAURANT' | 'GROCERY_STORE' | undefined = pathname?.startsWith('/restaurants')
+    ? 'RESTAURANT'
+    : pathname?.startsWith('/grocery-stores')
+      ? 'GROCERY_STORE'
+      : undefined;
+
   const [search, setSearch] = useState('');
   const debouncedSearch = useDebounce(search, 500);
   const [page, setPage] = useState(1);
@@ -58,6 +66,7 @@ export default function FoodGroceriesOrdersPage() {
   const [selectedOrder, setSelectedOrder] = useState<FGOrderListItem | null>(null);
 
   const { data, loading } = useFGOrders({
+    businessType: scopedType,
     search: debouncedSearch || undefined,
     status: statusFilter !== 'ALL' ? statusFilter : undefined,
     page,
@@ -192,9 +201,19 @@ export default function FoodGroceriesOrdersPage() {
       {/* Header */}
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">Food &amp; Grocery Orders</h1>
+          <h1 className="text-2xl font-bold text-white">
+            {scopedType === 'RESTAURANT'
+              ? 'Restaurant Orders'
+              : scopedType === 'GROCERY_STORE'
+                ? 'Grocery Store Orders'
+                : 'Food & Grocery Orders'}
+          </h1>
           <p className="mt-1 text-sm text-[#6B7280]">
-            Monitor and oversee real-time orders across all restaurant and grocery store partners.
+            {scopedType === 'RESTAURANT'
+              ? 'Monitor and oversee real-time orders across all restaurant partners.'
+              : scopedType === 'GROCERY_STORE'
+                ? 'Monitor and oversee real-time orders across all grocery store partners.'
+                : 'Monitor and oversee real-time orders across all restaurant and grocery store partners.'}
           </p>
         </div>
       </div>

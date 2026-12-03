@@ -40,6 +40,31 @@ export interface SupplierListItem {
   rating?: number | null;
   ratingCount?: number;
   registeredService?: string | null;
+  fgBusiness?: {
+    id: string;
+    name: string;
+    businessType: string;
+    city: string;
+    address: string;
+    phone?: string | null;
+    status: string;
+    isActive: boolean;
+    rating?: number;
+    ratingCount?: number;
+    cuisines?: string[];
+    storeType?: string | null;
+    deliveryFee?: number;
+    serviceFee?: number;
+    minimumOrder?: number;
+    preparationTime?: string | null;
+    estimatedDeliveryTime?: string | number | null;
+    imageUrl?: string | null;
+    _count?: {
+      products: number;
+      categories: number;
+      orders: number;
+    };
+  } | null;
 }
 
 // --- Supplier detail (from GET /admin/suppliers/:id) ---
