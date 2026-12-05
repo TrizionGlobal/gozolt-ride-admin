@@ -115,7 +115,7 @@ export function TwoFactorForm() {
       <div className="rounded-lg border border-[#2A2A2A] bg-[#141414] p-8 shadow-2xl">
         {/* Logo */}
         <div className="flex justify-center mb-6">
-          <Image src="/gozolt-logo.png" alt="Gozolt" width={160} height={48} className="w-auto h-auto" priority />
+          <Image src="/gozolt-logo-v2.png" alt="Gozolt" width={56} height={56} className="h-14 w-14 object-contain" priority />
         </div>
 
         {/* Title */}

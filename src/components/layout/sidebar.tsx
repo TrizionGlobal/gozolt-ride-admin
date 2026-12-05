@@ -33,7 +33,7 @@ export function Sidebar() {
   const user = useAuthStore((s) => s.user);
   const { logout } = useAuth();
   const pathname = usePathname();
-  
+
   const [isMounted, setIsMounted] = React.useState(false);
 
   React.useEffect(() => {
@@ -74,42 +74,42 @@ export function Sidebar() {
   }, [pathname, activeModule, setActiveModule]);
 
   const getSidebarItems = () => {
-  switch (activeModule) {
-    case 'RENTAL':
-      return RENTAL_SIDEBAR_ITEMS;
+    switch (activeModule) {
+      case 'RENTAL':
+        return RENTAL_SIDEBAR_ITEMS;
 
-    case 'BIKE_RENTAL':
-      return BIKE_RENTAL_SIDEBAR_ITEMS;
+      case 'BIKE_RENTAL':
+        return BIKE_RENTAL_SIDEBAR_ITEMS;
 
-    case 'AIRPORT_TRANSFER':
-      return AIRPORT_TRANSFER_SIDEBAR_ITEMS;
+      case 'AIRPORT_TRANSFER':
+        return AIRPORT_TRANSFER_SIDEBAR_ITEMS;
 
-    case 'QUICK_SERVICES':
-      return QUICK_SERVICES_SIDEBAR_ITEMS;
+      case 'QUICK_SERVICES':
+        return QUICK_SERVICES_SIDEBAR_ITEMS;
 
-    case 'RESTAURANTS':
-      return RESTAURANT_SIDEBAR_ITEMS;
+      case 'RESTAURANTS':
+        return RESTAURANT_SIDEBAR_ITEMS;
 
-    case 'CAB_DRIVERS':
-      return CAB_DRIVERS_SIDEBAR_ITEMS;
+      case 'CAB_DRIVERS':
+        return CAB_DRIVERS_SIDEBAR_ITEMS;
 
-    case 'DRIVER_VERIFICATION':
-      return DRIVER_VERIFICATION_SIDEBAR_ITEMS;
+      case 'DRIVER_VERIFICATION':
+        return DRIVER_VERIFICATION_SIDEBAR_ITEMS;
 
-    case 'FOOD_GROCERY_DRIVERS':
-      return FOOD_GROCERY_DRIVERS_SIDEBAR_ITEMS;
+      case 'FOOD_GROCERY_DRIVERS':
+        return FOOD_GROCERY_DRIVERS_SIDEBAR_ITEMS;
 
-    case 'GROCERY_STORES':
-      return GROCERY_STORE_SIDEBAR_ITEMS;
+      case 'GROCERY_STORES':
+        return GROCERY_STORE_SIDEBAR_ITEMS;
 
-    case 'FOOD_GROCERY':
-      return FOOD_GROCERY_SIDEBAR_ITEMS;
+      case 'FOOD_GROCERY':
+        return FOOD_GROCERY_SIDEBAR_ITEMS;
 
-    case 'CAB':
-    default:
-      return CAB_SIDEBAR_ITEMS;
-  }
-};
+      case 'CAB':
+      default:
+        return CAB_SIDEBAR_ITEMS;
+    }
+  };
 
   const items = getSidebarItems();
 
@@ -136,10 +136,10 @@ export function Sidebar() {
       <div className={cn('flex items-center justify-between px-4 py-4', isCollapsed && 'justify-center px-2')}>
         <Link href="/" className="flex items-center gap-2">
           <Image
-            src="/gozolt-logo.png"
+            src="/gozolt-logo-v2.png"
             alt="Gozolt"
-            width={44}
-            height={44}
+            width={38}
+            height={38}
             className="shrink-0 object-contain"
           />
           {!isCollapsed && (
@@ -181,8 +181,8 @@ export function Sidebar() {
 
       {/* Switch Module Button */}
       <div className={cn("px-3 pb-3", isCollapsed && "flex justify-center")}>
-        <Link 
-          href="/module-selection" 
+        <Link
+          href="/module-selection"
           onClick={() => setActiveModule(null)}
           className={cn(
             "flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-[#71717A] transition-colors hover:bg-[#1A1A1A] hover:text-[#FACC15]",
