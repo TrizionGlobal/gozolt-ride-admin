@@ -16,6 +16,10 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: 'Gozolt Admin Portal',
   description: 'Gozolt ride-hailing administration portal',
+  icons: {
+    icon: '/gozolt-logo-v2.png',
+    apple: '/gozolt-logo-v2.png',
+  },
 };
 
 export default function RootLayout({
