@@ -108,23 +108,23 @@ export function FoodGroceryPricingCard() {
 
   return (
     <div
-      className={`rounded-lg border border-dashed p-6 transition-all ${
+      className={`rounded-xl border p-5 transition-colors ${
         isEditing
-          ? 'border-[#FACC15] bg-[#141414]'
-          : 'border-[#2A2A2A] bg-[#141414]'
+          ? 'border-[#FACC15]/70 bg-[#121214]'
+          : 'border-white/10 bg-[#121214]'
       }`}
     >
-      <div className="flex items-center justify-between mb-6">
-        <div className="flex items-start gap-2.5">
-          <div className="mt-0.5 flex h-8 w-8 items-center justify-center rounded-lg bg-[#FACC15]/10 text-[#FACC15]">
+      <div className="flex items-center justify-between gap-3 mb-5">
+        <div className="flex items-center gap-3">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#FACC15]/10 text-[#FACC15]">
             <Truck className="h-4 w-4" />
           </div>
           <div>
-            <h3 className="text-base font-semibold text-white">
-              Food &amp; Groceries Delivery Pricing
+            <h3 className="text-sm font-semibold text-white">
+              Food &amp; Groceries
             </h3>
-            <p className="text-xs text-[#6B7280] mt-0.5">
-              Dynamic €/km rate, minimum delivery fee, and max delivery radius for restaurants &amp; grocery stores
+            <p className="text-xs text-zinc-400">
+              Restaurants &amp; grocery store delivery rates
             </p>
           </div>
         </div>
@@ -134,7 +134,7 @@ export function FoodGroceryPricingCard() {
             size="sm"
             onClick={handleEdit}
             disabled={loading}
-            className="bg-[#FACC15] text-black hover:bg-[#EAB308] font-medium h-8"
+            className="bg-[#FACC15] text-black hover:bg-[#EAB308] font-medium h-8 px-3"
           >
             <Pencil className="w-3.5 h-3.5 mr-1.5" />
             Edit
@@ -143,120 +143,112 @@ export function FoodGroceryPricingCard() {
       </div>
 
       {loading ? (
-        <div className="h-24 animate-pulse rounded bg-[#1A1A1A]" />
+        <div className="h-36 animate-pulse rounded-lg bg-white/5" />
       ) : (
-        <div className="space-y-4">
-          <div className="flex items-center justify-between py-3 px-4 rounded-lg bg-[#0A0A0A] border border-[#222222]">
+        <div className="space-y-3">
+          <div className="flex items-center justify-between py-2.5 px-3.5 rounded-lg bg-[#0A0A0A] border border-white/5">
             <div>
               <span className="text-sm font-medium text-white block">
-                Delivery Fee Per Km (€/km)
+                Delivery Fee / km
               </span>
-              <span className="text-xs text-[#6B7280]">
-                Applied dynamically to Food &amp; Grocery order distances in checkout &amp; driver payouts
+              <span className="text-xs text-zinc-500">
+                Per-km checkout &amp; driver payout rate
               </span>
             </div>
 
             {isEditing ? (
-              <div className="flex items-center gap-2">
-                <span className="text-sm font-medium text-[#6B7280]">€</span>
+              <div className="flex items-center gap-1.5">
+                <span className="text-xs text-zinc-400">€</span>
                 <input
                   type="number"
                   step="0.05"
                   min="0"
                   value={feeInput}
                   onChange={(e) => setFeeInput(e.target.value)}
-                  className="w-28 rounded bg-[#141414] border border-[#3F3F46] px-3 py-1.5 text-right text-sm font-medium text-white focus:border-[#FACC15] focus:outline-none"
+                  className="w-24 rounded-md bg-[#161618] border border-white/15 px-2.5 py-1 text-right text-sm font-medium text-white focus:border-[#FACC15] focus:outline-none"
                 />
-                <span className="text-sm font-medium text-[#6B7280]">/km</span>
+                <span className="text-xs text-zinc-400">/km</span>
               </div>
             ) : (
-              <span className="text-lg font-bold text-[#FACC15]">
+              <span className="text-base font-semibold text-[#FACC15]">
                 €{deliveryFeePerKm.toFixed(2)} / km
               </span>
             )}
           </div>
 
-          <div className="flex items-center justify-between py-3 px-4 rounded-lg bg-[#0A0A0A] border border-[#222222]">
+          <div className="flex items-center justify-between py-2.5 px-3.5 rounded-lg bg-[#0A0A0A] border border-white/5">
             <div>
               <span className="text-sm font-medium text-white block">
-                Minimum Delivery Fee (€)
+                Minimum Fee
               </span>
-              <span className="text-xs text-[#6B7280]">
-                Minimum delivery fee charged on short-distance orders
+              <span className="text-xs text-zinc-500">
+                Base fee for short-distance orders
               </span>
             </div>
 
             {isEditing ? (
-              <div className="flex items-center gap-2">
-                <span className="text-sm font-medium text-[#6B7280]">€</span>
+              <div className="flex items-center gap-1.5">
+                <span className="text-xs text-zinc-400">€</span>
                 <input
                   type="number"
                   step="0.10"
                   min="0"
                   value={minFeeInput}
                   onChange={(e) => setMinFeeInput(e.target.value)}
-                  className="w-28 rounded bg-[#141414] border border-[#3F3F46] px-3 py-1.5 text-right text-sm font-medium text-white focus:border-[#FACC15] focus:outline-none"
+                  className="w-24 rounded-md bg-[#161618] border border-white/15 px-2.5 py-1 text-right text-sm font-medium text-white focus:border-[#FACC15] focus:outline-none"
                 />
               </div>
             ) : (
-              <span className="text-lg font-bold text-[#FACC15]">
+              <span className="text-base font-semibold text-[#FACC15]">
                 €{minDeliveryFee.toFixed(2)}
               </span>
             )}
           </div>
 
-          <div className="flex items-center justify-between py-3 px-4 rounded-lg bg-[#0A0A0A] border border-[#222222]">
+          <div className="flex items-center justify-between py-2.5 px-3.5 rounded-lg bg-[#0A0A0A] border border-white/5">
             <div>
               <span className="text-sm font-medium text-white block">
-                Maximum Delivery Radius (km)
+                Max Delivery Radius
               </span>
-              <span className="text-xs text-[#6B7280]">
-                Orders beyond this distance from the restaurant or store are blocked
+              <span className="text-xs text-zinc-500">
+                Maximum allowed distance from store
               </span>
             </div>
 
             {isEditing ? (
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5">
                 <input
                   type="number"
                   step="0.5"
                   min="1"
                   value={maxRadiusInput}
                   onChange={(e) => setMaxRadiusInput(e.target.value)}
-                  className="w-28 rounded bg-[#141414] border border-[#3F3F46] px-3 py-1.5 text-right text-sm font-medium text-white focus:border-[#FACC15] focus:outline-none"
+                  className="w-24 rounded-md bg-[#161618] border border-white/15 px-2.5 py-1 text-right text-sm font-medium text-white focus:border-[#FACC15] focus:outline-none"
                 />
-                <span className="text-sm font-medium text-[#6B7280]">km</span>
+                <span className="text-xs text-zinc-400">km</span>
               </div>
             ) : (
-              <span className="text-lg font-bold text-[#FACC15]">
+              <span className="text-base font-semibold text-[#FACC15]">
                 {maxDeliveryRadiusKm.toFixed(1)} km
               </span>
             )}
           </div>
 
-          <div className="flex items-start gap-2 rounded-lg bg-[#1A1A1A]/60 p-3 text-xs text-[#9CA3AF]">
-            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#FACC15]" />
-            <div>
-              • <strong className="text-white">Dynamic Delivery Fee:</strong>{' '}
-              Calculated as{' '}
-              <code className="text-[#FACC15]">
-                max(minDeliveryFee, distance × €/km)
-              </code>{' '}
-              (or €0.00 when the supplier offers free delivery).
-              <br />
-              • <strong className="text-white">Radius Guard:</strong>{' '}
-              Businesses outside the maximum delivery radius are shown as unavailable for booking.
-            </div>
-          </div>
+          <p className="flex items-center gap-1.5 text-[11px] text-zinc-400 pt-1">
+            <Info className="h-3.5 w-3.5 shrink-0 text-[#FACC15]" />
+            <span>
+              Fee uses <code className="text-zinc-200">max(minFee, distance × €/km)</code> unless free delivery applies.
+            </span>
+          </p>
 
           {isEditing && (
-            <div className="flex items-center justify-end gap-3 pt-2 border-t border-[#2A2A2A]">
+            <div className="flex items-center justify-end gap-2 pt-3 border-t border-white/10">
               <Button
                 variant="outline"
                 size="sm"
                 onClick={handleCancel}
                 disabled={saving}
-                className="border-[#2A2A2A] text-white hover:bg-[#1A1A1A]"
+                className="border-white/10 text-zinc-300 hover:bg-white/5 h-8"
               >
                 <X className="w-3.5 h-3.5 mr-1.5" />
                 Cancel
@@ -265,7 +257,7 @@ export function FoodGroceryPricingCard() {
                 size="sm"
                 onClick={handleSave}
                 disabled={saving}
-                className="bg-[#FACC15] text-black hover:bg-[#EAB308] font-medium"
+                className="bg-[#FACC15] text-black hover:bg-[#EAB308] font-medium h-8"
               >
                 <Save className="w-3.5 h-3.5 mr-1.5" />
                 {saving ? 'Saving...' : 'Save Changes'}

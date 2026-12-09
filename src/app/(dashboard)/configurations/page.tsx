@@ -2,6 +2,7 @@
 
 import { SlidersHorizontal } from 'lucide-react';
 import { FoodGroceryPricingCard } from '@/components/pricing/food-grocery-pricing-card';
+import { RentalDeliveryPricingCard } from '@/components/pricing/rental-delivery-pricing-card';
 
 export default function ConfigurationsPage() {
   return (
@@ -14,10 +15,10 @@ export default function ConfigurationsPage() {
           </div>
           <div>
             <h1 className="text-2xl font-bold text-white">
-              Food &amp; Grocery Configurations
+              Service Configurations
             </h1>
             <p className="text-sm text-[#6B7280] mt-1">
-              Manage dynamic €/km delivery fee, minimum delivery fee, and maximum delivery radius for restaurants and grocery stores
+              Manage dynamic €/km delivery charges, minimum fees, and delivery radius across Food &amp; Grocery and Car &amp; Bike Rentals
             </p>
           </div>
         </div>
@@ -29,8 +30,11 @@ export default function ConfigurationsPage() {
         </div>
       </div>
 
-      {/* Food & Groceries Delivery Pricing */}
-      <FoodGroceryPricingCard />
+      {/* Pricing Cards Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
+        <FoodGroceryPricingCard />
+        <RentalDeliveryPricingCard />
+      </div>
     </div>
   );
 }

@@ -71,4 +71,28 @@ export const pricingService = {
     }>('/admin/food-grocery-pricing', payload);
     return data;
   },
+
+  async getRentalDeliveryPricing(): Promise<{
+    deliveryChargePerKm: number;
+    updatedAt?: string;
+  }> {
+    const { data } = await apiClient.get<{
+      deliveryChargePerKm: number;
+      updatedAt?: string;
+    }>('/admin/rental-delivery-pricing');
+    return data;
+  },
+
+  async updateRentalDeliveryPricing(payload: {
+    deliveryChargePerKm?: number;
+  }): Promise<{
+    deliveryChargePerKm: number;
+    updatedAt?: string;
+  }> {
+    const { data } = await apiClient.patch<{
+      deliveryChargePerKm: number;
+      updatedAt?: string;
+    }>('/admin/rental-delivery-pricing', payload);
+    return data;
+  },
 };
