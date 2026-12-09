@@ -1,7 +1,8 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
-import { LogOut, ChevronDown } from 'lucide-react';
+import Link from 'next/link';
+import { LogOut, ChevronDown, SlidersHorizontal } from 'lucide-react';
 import { useAuthStore } from '@/stores/auth.store';
 import { useAuth } from '@/hooks/use-auth';
 
@@ -65,6 +66,14 @@ const initials = [
           </div>
 
           <div className="py-1">
+            <Link
+              href="/configurations"
+              onClick={() => setIsOpen(false)}
+              className="w-full flex items-center px-4 py-2.5 text-sm text-[#E5E7EB] hover:bg-[#1A1A1A] hover:text-[#FACC15] transition-colors"
+            >
+              <SlidersHorizontal className="h-4 w-4 mr-3" />
+              Configurations
+            </Link>
             <button
               onClick={() => { setIsOpen(false); logout(); }}
               className="w-full flex items-center px-4 py-2.5 text-sm text-red-500 hover:bg-[#1A1A1A] transition-colors"

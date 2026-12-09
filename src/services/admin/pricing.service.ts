@@ -37,4 +37,38 @@ export const pricingService = {
     );
     return data;
   },
+
+  async getFoodGroceryPricing(): Promise<{
+    deliveryFeePerKm: number;
+    minDeliveryFee: number;
+    maxDeliveryRadiusKm: number;
+    updatedAt?: string;
+  }> {
+    const { data } = await apiClient.get<{
+      deliveryFeePerKm: number;
+      minDeliveryFee: number;
+      maxDeliveryRadiusKm: number;
+      updatedAt?: string;
+    }>('/admin/food-grocery-pricing');
+    return data;
+  },
+
+  async updateFoodGroceryPricing(payload: {
+    deliveryFeePerKm?: number;
+    minDeliveryFee?: number;
+    maxDeliveryRadiusKm?: number;
+  }): Promise<{
+    deliveryFeePerKm: number;
+    minDeliveryFee: number;
+    maxDeliveryRadiusKm: number;
+    updatedAt?: string;
+  }> {
+    const { data } = await apiClient.patch<{
+      deliveryFeePerKm: number;
+      minDeliveryFee: number;
+      maxDeliveryRadiusKm: number;
+      updatedAt?: string;
+    }>('/admin/food-grocery-pricing', payload);
+    return data;
+  },
 };
