@@ -72,11 +72,10 @@ export function RentalDeliveryPricingCard() {
 
   return (
     <div
-      className={`rounded-xl border p-5 transition-colors ${
-        isEditing
+      className={`rounded-xl border p-5 transition-colors ${isEditing
           ? 'border-[#FACC15]/70 bg-[#121214]'
           : 'border-white/10 bg-[#121214]'
-      }`}
+        }`}
     >
       <div className="flex items-center justify-between gap-3 mb-5">
         <div className="flex items-center gap-3">
@@ -140,12 +139,12 @@ export function RentalDeliveryPricingCard() {
             )}
           </div>
 
-          <p className="flex items-center gap-1.5 text-[11px] text-zinc-400 pt-1">
+          {/* <p className="flex items-center gap-1.5 text-[11px] text-zinc-400 pt-1">
             <Info className="h-3.5 w-3.5 shrink-0 text-[#FACC15]" />
             <span>
               Saved in the database and applied immediately to Car &amp; Bike Rental quotes.
             </span>
-          </p>
+          </p> */}
 
           {isEditing && (
             <div className="flex items-center justify-end gap-2 pt-3 border-t border-white/10">

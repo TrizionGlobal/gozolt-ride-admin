@@ -38,6 +38,17 @@ export interface VehicleListItem {
 
 // --- Vehicle detail (from GET /admin/vehicles/:id) ---
 export interface VehicleDetail extends Omit<VehicleListItem, 'supplier' | 'assignment'> {
+  insurancePolicyNumber?: string | null;
+  complianceDocType?: string | null;
+  operatorLicenceCategory?: string | null;
+  operatorLicenceNumber?: string | null;
+  operatorLicenceIssueDate?: string | null;
+  operatorLicenceExpiryDate?: string | null;
+  publicLiabilityPolicyNumber?: string | null;
+  publicLiabilityProvider?: string | null;
+  publicLiabilityIssueDate?: string | null;
+  publicLiabilityExpiryDate?: string | null;
+  publicLiabilityCoverageType?: string | null;
   supplier: {
     id: string;
     companyName: string;

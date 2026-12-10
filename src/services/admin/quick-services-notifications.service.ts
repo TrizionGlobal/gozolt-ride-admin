@@ -71,5 +71,48 @@ export const adminQuickServicesNotificationsService = {
       console.error('Failed to mark admin quick service notifications as read:', error);
     }
   },
+
+  async getDriverSelfieNotifications(page = 1, limit = 20): Promise<{
+    data: AdminQuickServiceNotificationItem[];
+    total: number;
+    page: number;
+    limit: number;
+  }> {
+    try {
+      const { data } = await apiClient.get('/admin/driver-selfie/notifications', {
+        params: { page, limit },
+      });
+      if (Array.isArray(data)) {
+        return { data, total: data.length, page: 1, limit: data.length };
+      }
+      return {
+        data: data?.data || [],
+        total: data?.total ?? data?.meta?.total ?? 0,
+        page: data?.page ?? page,
+        limit: data?.limit ?? limit,
+      };
+    } catch (error) {
+      console.error('Failed to fetch admin driver selfie notifications:', error);
+      return { data: [], total: 0, page, limit };
+    }
+  },
+
+  async getDriverSelfieUnreadCount(): Promise<{ unreadCount: number }> {
+    try {
+      const { data } = await apiClient.get('/admin/driver-selfie/notifications/unread-count');
+      const count = data?.unreadCount ?? data?.count ?? 0;
+      return { unreadCount: Number(count) };
+    } catch {
+      return { unreadCount: 0 };
+    }
+  },
+
+  async markDriverSelfieRead(ids?: string[]): Promise<void> {
+    try {
+      await apiClient.patch('/admin/driver-selfie/notifications/mark-read', { ids });
+    } catch (error) {
+      console.error('Failed to mark admin driver selfie notifications as read:', error);
+    }
+  },
 };
 

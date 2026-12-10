@@ -23,6 +23,7 @@ import { Badge } from '@/components/ui/badge';
 import { vehicleService } from '@/services/admin/vehicle.service';
 import { getVehicleStatusDisplay } from '@/services/admin/vehicle.types';
 import type { VehicleDetail } from '@/services/admin/vehicle.types';
+import { getDocumentTypeDisplay } from '@/services/admin/document.types';
 import { toast } from 'sonner';
 
 type Tab = 'overview' | 'documents' | 'supplier' | 'driver';
@@ -135,6 +136,88 @@ export function VehicleDetailDrawer({ vehicleId, open, onOpenChange }: VehicleDe
                   </div>
                 </div>
               </div>
+
+              {(vehicle.complianceDocType || vehicle.insurancePolicyNumber) && (
+                <div>
+                  <h3 className="text-sm font-medium text-white mb-3 flex items-center gap-2">
+                    <FileText className="h-4 w-4 text-[#FACC15]" />
+                    Registration &amp; Compliance
+                  </h3>
+                  {vehicle.complianceDocType === 'OPERATOR_LICENSE' ? (
+                    <div className="grid grid-cols-2 gap-3">
+                      <div className="col-span-2 bg-[#0A0A0A] border border-[#2A2A2A] rounded-lg p-3">
+                        <p className="text-xs text-[#6B7280] mb-1">Document Type</p>
+                        <p className="text-sm text-white font-medium">
+                          Transport Malta LPTV1/LPTV2 Operator Licence
+                        </p>
+                      </div>
+                      <div className="bg-[#0A0A0A] border border-[#2A2A2A] rounded-lg p-3">
+                        <p className="text-xs text-[#6B7280] mb-1">Licence Category</p>
+                        <p className="text-sm text-white font-medium">
+                          {vehicle.operatorLicenceCategory || 'N/A'}
+                        </p>
+                      </div>
+                      <div className="bg-[#0A0A0A] border border-[#2A2A2A] rounded-lg p-3">
+                        <p className="text-xs text-[#6B7280] mb-1">Operator Licence Number</p>
+                        <p className="text-sm text-white font-medium">
+                          {vehicle.operatorLicenceNumber || 'N/A'}
+                        </p>
+                      </div>
+                      <div className="bg-[#0A0A0A] border border-[#2A2A2A] rounded-lg p-3">
+                        <p className="text-xs text-[#6B7280] mb-1">Issue Date</p>
+                        <p className="text-sm text-white font-medium">
+                          {vehicle.operatorLicenceIssueDate || 'N/A'}
+                        </p>
+                      </div>
+                      <div className="bg-[#0A0A0A] border border-[#2A2A2A] rounded-lg p-3">
+                        <p className="text-xs text-[#6B7280] mb-1">Expiry Date</p>
+                        <p className="text-sm text-white font-medium">
+                          {vehicle.operatorLicenceExpiryDate || 'N/A'}
+                        </p>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="grid grid-cols-2 gap-3">
+                      <div className="col-span-2 bg-[#0A0A0A] border border-[#2A2A2A] rounded-lg p-3">
+                        <p className="text-xs text-[#6B7280] mb-1">Document Type</p>
+                        <p className="text-sm text-white font-medium">
+                          Public Liability Insurance
+                        </p>
+                      </div>
+                      <div className="bg-[#0A0A0A] border border-[#2A2A2A] rounded-lg p-3">
+                        <p className="text-xs text-[#6B7280] mb-1">Insurance Policy #</p>
+                        <p className="text-sm text-white font-medium">
+                          {vehicle.publicLiabilityPolicyNumber || vehicle.insurancePolicyNumber || 'N/A'}
+                        </p>
+                      </div>
+                      <div className="bg-[#0A0A0A] border border-[#2A2A2A] rounded-lg p-3">
+                        <p className="text-xs text-[#6B7280] mb-1">Insurance Provider</p>
+                        <p className="text-sm text-white font-medium">
+                          {vehicle.publicLiabilityProvider || 'N/A'}
+                        </p>
+                      </div>
+                      <div className="bg-[#0A0A0A] border border-[#2A2A2A] rounded-lg p-3">
+                        <p className="text-xs text-[#6B7280] mb-1">Issue Date</p>
+                        <p className="text-sm text-white font-medium">
+                          {vehicle.publicLiabilityIssueDate || 'N/A'}
+                        </p>
+                      </div>
+                      <div className="bg-[#0A0A0A] border border-[#2A2A2A] rounded-lg p-3">
+                        <p className="text-xs text-[#6B7280] mb-1">Insurance Expiry</p>
+                        <p className="text-sm text-white font-medium">
+                          {vehicle.publicLiabilityExpiryDate || 'N/A'}
+                        </p>
+                      </div>
+                      <div className="col-span-2 bg-[#0A0A0A] border border-[#2A2A2A] rounded-lg p-3">
+                        <p className="text-xs text-[#6B7280] mb-1">Coverage Type</p>
+                        <p className="text-sm text-white font-medium">
+                          {vehicle.publicLiabilityCoverageType || 'N/A'}
+                        </p>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
           )}
 
@@ -152,7 +235,9 @@ export function VehicleDetailDrawer({ vehicleId, open, onOpenChange }: VehicleDe
                       <div key={doc.id} className="bg-[#0A0A0A] border border-[#2A2A2A] rounded-lg p-3 flex flex-col justify-between">
                         <div className="flex justify-between items-start mb-3">
                           <div>
-                            <p className="text-sm font-medium text-white line-clamp-1" title={doc.type}>{doc.type.replace('_', ' ')}</p>
+                            <p className="text-sm font-medium text-white line-clamp-1" title={doc.type}>
+                              {getDocumentTypeDisplay(doc.type)}
+                            </p>
                             <p className="text-[10px] text-[#6B7280]">{doc.fileName || 'Document File'}</p>
                           </div>
                         </div>
@@ -161,7 +246,7 @@ export function VehicleDetailDrawer({ vehicleId, open, onOpenChange }: VehicleDe
                             variant="outline"
                             size="sm"
                             className="h-7 text-xs bg-[#1A1A1A] border-[#2A2A2A] hover:bg-[#2A2A2A] hover:text-white flex-1"
-                            onClick={() => window.open(doc.fileUrl, '_blank')}
+                            onClick={() => window.open(doc.fileUrl || doc.url, '_blank')}
                           >
                             <ExternalLink className="h-3 w-3 mr-1.5" /> View File
                           </Button>

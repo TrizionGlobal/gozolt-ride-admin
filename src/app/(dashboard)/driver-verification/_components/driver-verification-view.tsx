@@ -26,6 +26,7 @@ import { formatDateTime } from '@/lib/utils';
 import { useDebounce } from '@/hooks/use-debounce';
 import { sanitizeSearchQuery } from '@/lib/sanitize';
 import { ServerSideTable, type ColumnDef } from '@/components/ui/server-side-table';
+import { useAdminSocket } from '@/hooks/use-admin-socket';
 
 interface VehicleSummary {
   make?: string | null;
@@ -144,6 +145,18 @@ export function DriverVerificationView({
   useEffect(() => {
     fetchVerifications();
   }, [fetchVerifications]);
+
+  const { socket } = useAdminSocket();
+  useEffect(() => {
+    if (!socket) return;
+    const onRefresh = () => {
+      fetchVerifications();
+    };
+    socket.on('driver_selfie:refresh', onRefresh);
+    return () => {
+      socket.off('driver_selfie:refresh', onRefresh);
+    };
+  }, [socket, fetchVerifications]);
 
   const handleApprove = async (item: DriverVerificationItem) => {
     setApprovingId(item.id);
