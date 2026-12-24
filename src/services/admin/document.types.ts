@@ -74,6 +74,45 @@ export interface DocumentKpis {
   expiringSoon: number;
 }
 
+export type ExpiringModuleFilter =
+  | 'ALL'
+  | 'CAB_FLEET'
+  | 'CAB_INDIVIDUAL'
+  | 'FOOD_GROCERY'
+  | 'SUPPLIER'
+  | 'VEHICLE';
+
+export interface ExpiringDocumentItem {
+  id: string;
+  documentId?: string;
+  entityId: string;
+  entityType: 'DRIVER' | 'SUPPLIER' | 'USER';
+  entityName: string;
+  entityDisplayId: string;
+  phone?: string | null;
+  email?: string | null;
+  driverType?: string | null;
+  supplierName?: string | null;
+  vehiclePlate?: string | null;
+  type: string;
+  documentLabel: string;
+  fileUrl?: string | null;
+  expiresAt: string;
+  daysUntilExpiry: number;
+  status: 'EXPIRED' | 'EXPIRING_SOON';
+  source: 'DOCUMENT' | 'DRIVER_PROFILE' | 'VEHICLE';
+}
+
+export interface ExpiringDocumentsResponse {
+  items: ExpiringDocumentItem[];
+  summary: {
+    total: number;
+    expired: number;
+    expiringIn7Days: number;
+    expiringIn30Days: number;
+  };
+}
+
 // --- Document type display utility ---
 export function getDocumentTypeDisplay(type: DocumentType): string {
   const map: Record<string, string> = {

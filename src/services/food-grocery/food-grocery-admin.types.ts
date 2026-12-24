@@ -140,6 +140,10 @@ export interface FGOrderListItem {
   id: string;
   formattedBookingId: string | null;
   status: FGOrderStatus;
+  subtotal?: number;
+  vatAmount?: number;
+  goCoinsUsed?: number;
+  goCoinsDiscount?: number;
   totalAmount: number;
   deliveryFee: number;
   paymentMethod: string;

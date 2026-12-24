@@ -35,10 +35,15 @@ export function Sidebar() {
   const pathname = usePathname();
 
   const [isMounted, setIsMounted] = React.useState(false);
+  const [pendingHref, setPendingHref] = React.useState<string | null>(null);
 
   React.useEffect(() => {
     setIsMounted(true);
   }, []);
+
+  React.useEffect(() => {
+    setPendingHref(null);
+  }, [pathname]);
 
   React.useEffect(() => {
     if (!pathname) return;
@@ -168,15 +173,33 @@ export function Sidebar() {
 
       {/* Navigation */}
       <nav role="navigation" aria-label="Main navigation" className="flex-1 overflow-y-auto px-3 py-3 space-y-1">
-        {items.map((item) => (
-          <SidebarItem
-            key={item.href}
-            label={item.label}
-            href={item.href}
-            icon={item.icon}
-            isCollapsed={isCollapsed}
-          />
-        ))}
+        {(() => {
+          const activeTarget = pendingHref || pathname || '';
+          const matchedHref =
+            items
+              .filter(
+                (it) =>
+                  activeTarget === it.href ||
+                  (it.href !== '/' && activeTarget.startsWith(`${it.href}/`)),
+              )
+              .sort((a, b) => b.href.length - a.href.length)[0]?.href ?? null;
+
+          return items.map((item) => (
+            <SidebarItem
+              key={item.href}
+              label={item.label}
+              href={item.href}
+              icon={item.icon}
+              isCollapsed={isCollapsed}
+              isActiveOverride={matchedHref === item.href}
+              onSelect={() => {
+                if (item.href !== pathname) {
+                  setPendingHref(item.href);
+                }
+              }}
+            />
+          ));
+        })()}
       </nav>
 
       {/* Switch Module Button */}

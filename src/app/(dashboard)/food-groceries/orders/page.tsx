@@ -334,10 +334,32 @@ export default function FoodGroceriesOrdersPage() {
               </div>
 
               <div className="rounded-lg border border-[#2A2A2A] bg-[#0A0A0A] p-3 space-y-2">
+                {selectedOrder.subtotal != null && (
+                  <div className="flex justify-between">
+                    <span className="text-[#6B7280]">Items Subtotal:</span>
+                    <span className="text-white">€{Number(selectedOrder.subtotal).toFixed(2)}</span>
+                  </div>
+                )}
                 <div className="flex justify-between">
                   <span className="text-[#6B7280]">Delivery Fee:</span>
                   <span className="text-white">€{Number(selectedOrder.deliveryFee ?? 0).toFixed(2)}</span>
                 </div>
+                {Number(selectedOrder.vatAmount ?? 0) > 0 && (
+                  <div className="flex justify-between">
+                    <span className="text-[#6B7280]">VAT:</span>
+                    <span className="text-white">€{Number(selectedOrder.vatAmount).toFixed(2)}</span>
+                  </div>
+                )}
+                {Number(selectedOrder.goCoinsDiscount ?? 0) > 0 && (
+                  <div className="flex justify-between">
+                    <span className="text-[#FCD223]">
+                      GoCoins Discount{selectedOrder.goCoinsUsed ? ` (${selectedOrder.goCoinsUsed} coins)` : ''}:
+                    </span>
+                    <span className="text-[#FCD223] font-medium">
+                      -€{Number(selectedOrder.goCoinsDiscount).toFixed(2)}
+                    </span>
+                  </div>
+                )}
                 <div className="flex justify-between">
                   <span className="text-[#6B7280]">Total Amount:</span>
                   <span className="text-base font-bold text-[#FCD223]">€{Number(selectedOrder.totalAmount).toFixed(2)}</span>

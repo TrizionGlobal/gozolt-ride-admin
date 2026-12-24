@@ -8,6 +8,8 @@ import type {
   RejectDocumentPayload,
   DocumentListResponse,
   DocumentKpis,
+  ExpiringDocumentsResponse,
+  ExpiringModuleFilter,
 } from './document.types';
 
 
@@ -19,6 +21,38 @@ export const documentService = {
     } catch {
       return { data: [], meta: { total: 0, page: 1, limit: 20, totalPages: 1 } };
     }
+  },
+
+  async getExpiringDocuments(
+    days = 30,
+    module: ExpiringModuleFilter = 'ALL',
+  ): Promise<ExpiringDocumentsResponse> {
+    try {
+      const { data } = await apiClient.get<ExpiringDocumentsResponse>(
+        '/documents/expiring',
+        { params: { days, module } },
+      );
+      return data;
+    } catch {
+      return {
+        items: [],
+        summary: { total: 0, expired: 0, expiringIn7Days: 0, expiringIn30Days: 0 },
+      };
+    }
+  },
+
+  async sendExpiringReminder(payload: {
+    entityType: 'DRIVER' | 'SUPPLIER' | 'USER';
+    entityId: string;
+    documentType: string;
+    expiryDate: string;
+    documentId?: string;
+  }): Promise<{ sent: boolean }> {
+    const { data } = await apiClient.post<{ sent: boolean }>(
+      '/documents/expiring/remind',
+      payload,
+    );
+    return data;
   },
 
   async getDocumentDetail(id: string): Promise<DocumentDetail> {
