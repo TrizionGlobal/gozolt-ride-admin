@@ -105,6 +105,7 @@ export const ROUTES = {
   CAB_DRIVERS_BOOKINGS: '/cab-drivers/bookings',
   CAB_DRIVERS_SETTLEMENTS: '/cab-drivers/settlements',
   CAB_DRIVERS_EXPIRING_DOCS: '/cab-drivers/expiring-documents',
+  SUPPORT_TICKETS: '/support-tickets',
 } as const;
 
 export const CAB_SIDEBAR_ITEMS = [
@@ -341,6 +342,14 @@ export const FOOD_GROCERY_DRIVERS_SIDEBAR_ITEMS = [
     label: 'Expiring Documents',
     href: ROUTES.FOOD_GROCERY_DRIVERS_EXPIRING_DOCS,
     icon: FileCheck,
+  },
+] as const;
+
+export const SUPPORT_TICKETS_SIDEBAR_ITEMS = [
+  {
+    label: 'Support Tickets',
+    href: ROUTES.SUPPORT_TICKETS,
+    icon: Ticket,
   },
 ] as const;
 

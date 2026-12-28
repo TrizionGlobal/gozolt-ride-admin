@@ -20,6 +20,7 @@ import {
   CAB_DRIVERS_SIDEBAR_ITEMS,
   DRIVER_VERIFICATION_SIDEBAR_ITEMS,
   FOOD_GROCERY_DRIVERS_SIDEBAR_ITEMS,
+  SUPPORT_TICKETS_SIDEBAR_ITEMS,
 } from '@/lib/constants';
 
 import { SidebarItem } from './sidebar-item';
@@ -69,6 +70,8 @@ export function Sidebar() {
       expectedModule = 'GROCERY_STORES';
     } else if (pathname.startsWith('/food-grocery') || pathname.startsWith('/food-groceries')) {
       expectedModule = 'FOOD_GROCERY';
+    } else if (pathname.startsWith('/support-tickets')) {
+      expectedModule = 'SUPPORT_TICKETS';
     } else if (pathname === '/module-selection') {
       expectedModule = null;
     }
@@ -109,6 +112,9 @@ export function Sidebar() {
 
       case 'FOOD_GROCERY':
         return FOOD_GROCERY_SIDEBAR_ITEMS;
+
+      case 'SUPPORT_TICKETS':
+        return SUPPORT_TICKETS_SIDEBAR_ITEMS;
 
       case 'CAB':
       default:
@@ -180,7 +186,7 @@ export function Sidebar() {
               .filter(
                 (it) =>
                   activeTarget === it.href ||
-                  (it.href !== '/' && activeTarget.startsWith(`${it.href}/`)),
+                  ((it.href as string) !== '/' && activeTarget.startsWith(`${it.href}/`)),
               )
               .sort((a, b) => b.href.length - a.href.length)[0]?.href ?? null;
 

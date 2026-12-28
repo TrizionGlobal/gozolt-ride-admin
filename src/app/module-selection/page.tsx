@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
+import { Ticket } from 'lucide-react';
 import { useSidebarStore, type AdminModule, } from '@/stores/sidebar.store';
 import { Topbar } from '@/components/layout/topbar';
 
@@ -9,7 +10,7 @@ interface ModuleCard {
   module: AdminModule;
   title: string;
   description: string;
-  image: string;
+  image?: string;
   route: string;
 }
 
@@ -94,6 +95,13 @@ const MODULES: ModuleCard[] = [
     image: '/grocery-stores-service-icon.png',
     route: '/grocery-stores/dashboard',
   },
+  {
+    module: 'SUPPORT_TICKETS',
+    title: 'Support Tickets',
+    description:
+      'Review user-raised support tickets, reply to customers, and resolve or close issues.',
+    route: '/support-tickets',
+  },
 ];
 
 export default function ModuleSelectionPage() {
@@ -145,13 +153,19 @@ export default function ModuleSelectionPage() {
 
                 <div className="relative z-10 flex flex-col items-center gap-4">
                   <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-2xl border border-[#2A2A2A] bg-[#0A0A0A] shadow-lg transition-colors group-hover:border-[#FFD700]/50">
-                    <Image
-                      src={item.image}
-                      alt={item.title}
-                      width={80}
-                      height={80}
-                      className="h-full w-full object-cover"
-                    />
+                    {item.image ? (
+                      <Image
+                        src={item.image}
+                        alt={item.title}
+                        width={80}
+                        height={80}
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center bg-[#092646] text-white">
+                        <Ticket className="h-9 w-9" />
+                      </div>
+                    )}
                   </div>
 
                   <div>
