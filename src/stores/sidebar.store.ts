@@ -13,7 +13,8 @@ export type AdminModule =
   | 'QUICK_SERVICES'
   | 'RESTAURANTS'
   | 'GROCERY_STORES'
-  | 'FOOD_GROCERY';
+  | 'FOOD_GROCERY'
+  | 'SUPPORT_TICKETS';
 
 interface SidebarState {
   isCollapsed: boolean;
@@ -34,6 +35,7 @@ interface SidebarState {
   'RESTAURANTS',
   'GROCERY_STORES',
   'FOOD_GROCERY',
+  'SUPPORT_TICKETS',
 ];
 export const useSidebarStore = create<SidebarState>((set) => {
   // Hydrate from localStorage on init (client-side only)

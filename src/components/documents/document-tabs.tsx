@@ -3,7 +3,7 @@
 import { Search, SlidersHorizontal } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-export type DocumentTab = 'pending' | 'approved' | 'rejected' | 'expired';
+export type DocumentTab = 'pending' | 'approved' | 'rejected' | 'expired' | 'expiring';
 
 interface DocumentTabsProps {
   activeTab: DocumentTab;
@@ -19,6 +19,7 @@ const tabs: { key: DocumentTab; label: string }[] = [
   { key: 'approved', label: 'Approved' },
   { key: 'rejected', label: 'Rejected' },
   { key: 'expired', label: 'Expired' },
+  { key: 'expiring', label: 'Expiring Soon' },
 ];
 
 export function DocumentTabs({

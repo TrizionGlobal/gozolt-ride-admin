@@ -12,6 +12,7 @@ import { DocumentTabs, type DocumentTab } from '@/components/documents/document-
 import { DocumentPendingList } from '@/components/documents/document-pending-list';
 import { DocumentTable } from '@/components/documents/document-table';
 import { DocumentExpiredTable } from '@/components/documents/document-expired-table';
+import { ExpiringDocumentsView } from '@/components/documents/expiring-documents-view';
 import { DocumentRejectModal } from '@/components/documents/document-reject-modal';
 import { DocumentFiltersPopover } from '@/components/documents/document-filters-popover';
 import { Button } from '@/components/ui/button';
@@ -24,9 +25,10 @@ const TAB_STATUS_MAP: Record<DocumentTab, { status?: DocumentStatus }> = {
   approved: { status: DocumentStatus.APPROVED },
   rejected: { status: DocumentStatus.REJECTED },
   expired: { status: DocumentStatus.EXPIRED },
+  expiring: {},
 };
 
-const VALID_TABS: DocumentTab[] = ['pending', 'approved', 'rejected', 'expired'];
+const VALID_TABS: DocumentTab[] = ['pending', 'approved', 'rejected', 'expired', 'expiring'];
 
 export default function DocumentReviewPage() {
   const router = useRouter();
@@ -208,6 +210,10 @@ export default function DocumentReviewPage() {
           page={page}
           onPageChange={setPage}
         />
+      )}
+
+      {activeTab === 'expiring' && (
+        <ExpiringDocumentsView module="CAB_FLEET" showModuleFilter />
       )}
 
       {/* Reject Modal */}

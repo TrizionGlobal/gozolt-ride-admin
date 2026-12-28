@@ -10,33 +10,31 @@ interface SidebarItemProps {
   href: string;
   icon: LucideIcon;
   isCollapsed: boolean;
+  isActiveOverride?: boolean;
+  onSelect?: () => void;
 }
 
-export function SidebarItem({ label, href, icon: Icon, isCollapsed }: SidebarItemProps) {
+export function SidebarItem({
+  label,
+  href,
+  icon: Icon,
+  isCollapsed,
+  isActiveOverride,
+  onSelect,
+}: SidebarItemProps) {
   const pathname = usePathname();
-  let isActive = pathname === href || (href !== '/' && pathname.startsWith(href));
-  if (href === '/car-rentals' || href === '/bike-rentals') {
-    if (
-      pathname.startsWith(`${href}/dashboard`) ||
-      pathname.startsWith(`${href}/payments`) ||
-      pathname.startsWith(`${href}/analytics`) ||
-      pathname.startsWith(`${href}/supplier-management`)
-    ) {
-      isActive = false;
-    } else {
-      isActive = pathname.startsWith(href);
-    }
-  }
-
-  if (href === '/driver-verification' && pathname.startsWith('/driver-verification/food-grocery')) {
-    isActive = false;
-  }
+  const isActive =
+    isActiveOverride !== undefined
+      ? isActiveOverride
+      : pathname === href || (href !== '/' && pathname.startsWith(`${href}/`));
 
   return (
     <Link
       href={href}
+      prefetch
+      onClick={onSelect}
       className={cn(
-        'flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium transition-colors',
+        'flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium transition-colors duration-150',
         isActive
           ? 'bg-[#FACC15] text-black'
           : 'text-[#9CA3AF] hover:bg-[#1A1A1A] hover:text-white',

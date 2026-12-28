@@ -39,6 +39,7 @@ export const ROUTES = {
   DRIVER_VERIFICATION_FOOD_GROCERY: '/driver-verification/food-grocery',
   FOOD_GROCERY_DRIVERS: '/food-grocery-drivers',
   FOOD_GROCERY_DRIVERS_SETTLEMENTS: '/food-grocery-drivers/settlements',
+  FOOD_GROCERY_DRIVERS_EXPIRING_DOCS: '/food-grocery-drivers/expiring-documents',
   // SELFIE_REVIEW: '/selfie-review',
   RIDE_MANAGEMENT: '/ride-management',
   PAYMENTS: '/payments',
@@ -103,6 +104,8 @@ export const ROUTES = {
   CAB_DRIVERS_DRIVERS: '/cab-drivers/drivers',
   CAB_DRIVERS_BOOKINGS: '/cab-drivers/bookings',
   CAB_DRIVERS_SETTLEMENTS: '/cab-drivers/settlements',
+  CAB_DRIVERS_EXPIRING_DOCS: '/cab-drivers/expiring-documents',
+  SUPPORT_TICKETS: '/support-tickets',
 } as const;
 
 export const CAB_SIDEBAR_ITEMS = [
@@ -304,6 +307,11 @@ export const CAB_DRIVERS_SIDEBAR_ITEMS = [
     href: ROUTES.CAB_DRIVERS_SETTLEMENTS,
     icon: CreditCard,
   },
+  {
+    label: 'Expiring Documents',
+    href: ROUTES.CAB_DRIVERS_EXPIRING_DOCS,
+    icon: FileCheck,
+  },
 ] as const;
 
 export const DRIVER_VERIFICATION_SIDEBAR_ITEMS = [
@@ -329,6 +337,19 @@ export const FOOD_GROCERY_DRIVERS_SIDEBAR_ITEMS = [
     label: 'Settlements',
     href: ROUTES.FOOD_GROCERY_DRIVERS_SETTLEMENTS,
     icon: CreditCard,
+  },
+  {
+    label: 'Expiring Documents',
+    href: ROUTES.FOOD_GROCERY_DRIVERS_EXPIRING_DOCS,
+    icon: FileCheck,
+  },
+] as const;
+
+export const SUPPORT_TICKETS_SIDEBAR_ITEMS = [
+  {
+    label: 'Support Tickets',
+    href: ROUTES.SUPPORT_TICKETS,
+    icon: Ticket,
   },
 ] as const;
 
